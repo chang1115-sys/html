@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>國小六上國語延伸閱讀｜《聊齋誌異》〈畫壁〉閱讀理解測驗</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Noto Sans TC & Noto Serif TC -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans TC', 'sans-serif'],
+                        serif: ['Noto Serif TC', 'serif'],
+                    },
+                    colors: {
+                        parchment: '#F9F6F0',
+                        ink: '#1E293B',
+                        indigobrand: {
+                            50: '#F0F5F9',
+                            100: '#D9E5F0',
+                            200: '#B5CCE0',
+                            500: '#3B6E9C',
+                            600: '#2A557D',
+                            700: '#1E3F5E',
+                            800: '#162F47',
+                        },
+                        ochrebrand: {
+                            50: '#FDF8F2',
+                            100: '#F9EBDD',
+                            500: '#C87D32',
+                            600: '#A86320',
+                            700: '#854B14',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 全域防複製與禁止文字選取保護 */
+        * {
+            user-select: none !important;
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            -webkit-touch-callout: none !important;
+        }
+
+        /* 防列印保護：防止透過列印功能將文章與試題輸出 */
+        @media print {
+            body {
+                display: none !important;
+            }
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #F9F6F0;
+            color: #1E293B;
+            scroll-behavior: smooth;
+        }
+
+        /* 選項選中狀態樣式 */
+        .custom-radio:checked + label {
+            border-color: #1E3F5E;
+            background-color: #F0F5F9;
+            color: #162F47;
+            font-weight: 700;
+            box-shadow: 0 4px 14px -3px rgba(30, 63, 94, 0.16);
+        }
+        .custom-radio:checked + label .option-badge {
+            background-color: #1E3F5E;
+            color: #FFFFFF;
+            border-color: #1E3F5E;
+        }
+
+        /* Toast 浮動氣泡動畫 */
+        @keyframes toastSlideUp {
+            0% { opacity: 0; transform: translate(-50%, 16px); }
+            100% { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-active {
+            animation: toastSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* 自訂細緻捲軸（桌面端並排閱讀區使用） */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #F1ECE1;
+            border-radius: 999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #C5B9A5;
+            border-radius: 999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #A69780;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-ink" oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;">
+
+    <!-- 防複製浮動提示氣泡 (Toast) -->
+    <div id="protection-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden pointer-events-none w-max max-w-[92vw]">
+        <div class="bg-slate-900/95 text-amber-300 border border-amber-400/40 px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-bold backdrop-blur-md">
+            <i class="fa-solid fa-shield-halved text-amber-400 text-base"></i>
+            <span>本測驗已啟用防複製保護</span>
+        </div>
+    </div>
+
+    <!-- 頂部固定導覽與狀態列 -->
+    <header class="bg-white/95 backdrop-blur-md shadow-xs sticky top-0 z-30 border-b border-stone-200">
+        <div class="max-w-6xl mx-auto px-4 py-3">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2.5">
+                <!-- 測驗標題 -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigobrand-700 to-indigobrand-500 text-white flex items-center justify-center font-bold text-lg shadow-xs shrink-0">
+                        <i class="fa-solid fa-scroll"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="text-base sm:text-lg font-black text-ink tracking-tight">國小六上國語延伸閱讀｜《聊齋誌異》〈畫壁〉</h1>
+                            <span class="inline-flex items-center gap-1 bg-ochrebrand-50 text-ochrebrand-700 border border-ochrebrand-500/30 text-[11px] font-bold px-2 py-0.5 rounded-md">
+                                <i class="fa-solid fa-lock text-[10px]"></i> 防複製保護中
+                            </span>
+                        </div>
+                        <p class="text-xs text-indigobrand-700 font-bold">白話短文閱讀理解測驗・共 8 題（滿分 100 分）</p>
+                    </div>
+                </div>
+
+                <!-- 作答中即時狀態列 -->
+                <div id="header-controls" class="hidden w-full sm:w-auto flex items-center justify-between sm:justify-end gap-2.5 bg-parchment px-3 py-1.5 rounded-xl border border-stone-200">
+                    <!-- 計時器 -->
+                    <div class="flex items-center gap-1.5 text-xs font-bold text-slate-600">
+                        <i class="fa-regular fa-clock text-ochrebrand-600"></i>
+                        <span id="timer-display" class="font-mono text-sm text-ink">00:00</span>
+                    </div>
+                    <div class="h-4 w-px bg-stone-300"></div>
+                    <!-- 作答進度 -->
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold text-slate-600 whitespace-nowrap">
+                            已作答 <span id="answered-count" class="text-indigobrand-700 text-sm font-black">0</span> / 8
+                        </span>
+                        <div class="w-16 sm:w-20 bg-stone-200 h-2 rounded-full overflow-hidden">
+                            <div id="progress-bar" class="bg-indigobrand-600 h-full w-0 transition-all duration-300 rounded-full"></div>
+                        </div>
+                    </div>
+                    <!-- 手機端快速展開/收合閱讀短文鈕 -->
+                    <button type="button" id="toggle-article-btn" onclick="toggleMobileArticle()" class="lg:hidden px-2.5 py-1 rounded-lg bg-white border border-stone-300 hover:border-indigobrand-600 text-xs font-bold text-indigobrand-700 flex items-center gap-1.5 shadow-2xs transition-colors cursor-pointer whitespace-nowrap">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span id="article-toggle-label">收合短文</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 題號快速導覽列 (1～8 題) -->
+            <div id="quick-nav-wrapper" class="hidden mt-3 pt-2.5 border-t border-stone-100">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div id="quick-nav-grid" class="grid grid-cols-8 gap-1.5 w-full sm:w-auto sm:min-w-[340px]">
+                        <!-- 1~8 題號按鈕由 JS 動態生成 -->
+                    </div>
+                    <div class="hidden sm:flex items-center gap-3 text-[11px] font-bold text-slate-500 pl-2 shrink-0">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-white border border-stone-300 inline-block"></span> 未作答</span>
+                        <span class="flex items-center gap-1 text-indigobrand-700"><span class="w-2.5 h-2.5 rounded-xs bg-indigobrand-600 inline-block"></span> 已作答</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- 1. 開始畫面 -->
+        <section id="start-screen" class="max-w-2xl mx-auto">
+            <div class="bg-white rounded-3xl shadow-md border border-stone-200 overflow-hidden">
+                <!-- 古典書卷橫幅 -->
+                <div class="bg-gradient-to-br from-indigobrand-800 via-indigobrand-700 to-indigobrand-600 text-white p-7 sm:p-10 text-center">
+                    <div class="w-16 h-16 bg-white/15 backdrop-blur-xs rounded-2xl flex items-center justify-center mx-auto mb-4 border border-white/25 text-3xl shadow-inner">
+                        <i class="fa-solid fa-paintbrush text-amber-200"></i>
+                    </div>
+                    <span class="inline-block bg-white/15 text-amber-100 border border-white/20 text-xs font-bold px-3 py-1 rounded-full mb-2.5 tracking-wider">
+                        國小六年級國語延伸閱讀・古典奇幻文學
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-black tracking-wide mb-2">《聊齋誌異》〈畫壁〉閱讀理解測驗</h2>
+                    <p class="text-indigobrand-100 text-sm font-medium">清代・蒲松齡 原著改寫白話短文・共 8 題（滿分 100 分）</p>
+                </div>
+
+                <!-- 測驗規格與須知 -->
+                <div class="p-6 sm:p-8">
+                    <div class="grid grid-cols-3 gap-3 mb-6">
+                        <div class="bg-parchment rounded-2xl p-3.5 text-center border border-stone-200">
+                            <div class="text-xs font-bold text-slate-400 mb-1">測驗題數</div>
+                            <div class="text-xl sm:text-2xl font-black text-ink">8 <span class="text-xs font-bold text-slate-500">題</span></div>
+                        </div>
+                        <div class="bg-parchment rounded-2xl p-3.5 text-center border border-stone-200">
+                            <div class="text-xs font-bold text-slate-400 mb-1">測驗滿分</div>
+                            <div class="text-xl sm:text-2xl font-black text-indigobrand-700">100 <span class="text-xs font-bold text-slate-500">分</span></div>
+                        </div>
+                        <div class="bg-parchment rounded-2xl p-3.5 text-center border border-stone-200">
+                            <div class="text-xs font-bold text-slate-400 mb-1">每題配分</div>
+                            <div class="text-lg sm:text-xl font-black text-ochrebrand-600 mt-0.5">12.5 <span class="text-xs font-bold text-slate-500">分</span></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-indigobrand-50/80 rounded-2xl p-5 border border-indigobrand-100 mb-7 space-y-2.5">
+                        <h3 class="text-sm font-black text-indigobrand-800 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info text-indigobrand-600"></i>
+                            <span>測驗規則與注意事項</span>
+                        </h3>
+                        <ul class="text-sm text-slate-700 space-y-2 leading-relaxed">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-book-open-reader text-indigobrand-600 mt-1 shrink-0 text-xs"></i>
+                                <span><strong>文題並排對照：</strong>進入測驗後，畫面提供改寫自《聊齋誌異》〈畫壁〉的完整白話短文，作答時可隨時對照文章細節與寓意。</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-shuffle text-indigobrand-600 mt-1 shrink-0 text-xs"></i>
+                                <span><strong>隨機出題機制：</strong>每次開始或重新練習時，8 道題目順序與每題四個選項順序皆會重新隨機洗牌。</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-shield-halved text-ochrebrand-600 mt-1 shrink-0 text-xs"></i>
+                                <span><strong>防複製保護：</strong>測驗期間全面禁止反白選取文字、右鍵選單、複製貼上、列印及開發者快速鍵。</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-award text-indigobrand-700 mt-1 shrink-0 text-xs"></i>
+                                <span><strong>純成績結算（無提示、無解析）：</strong>作答過程不提供提示；交卷後僅顯示最終總分、答對題數、作答耗時與鼓勵評語。</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="startQuiz()" class="w-full py-4 bg-indigobrand-700 hover:bg-indigobrand-800 active:scale-[0.99] text-white font-black rounded-2xl shadow-lg shadow-indigobrand-700/20 transition-all duration-200 text-lg flex items-center justify-center gap-2.5 cursor-pointer">
+                        <i class="fa-solid fa-play"></i>
+                        <span>開始閱讀與測驗</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 測驗進行畫面（桌面端左側閱讀文章、右側作答；手機端上下配置可收合短文） -->
+        <section id="quiz-screen" class="hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- 閱讀短文區 (桌面端 sticky 固定並排檢視) -->
+                <aside id="reading-article-panel" class="lg:col-span-5 lg:sticky lg:top-32 bg-white rounded-3xl shadow-xs border border-stone-200 overflow-hidden">
+                    <div class="bg-gradient-to-r from-indigobrand-800 to-indigobrand-700 text-white px-5 py-4 flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-book-open text-amber-200"></i>
+                            <div>
+                                <h2 class="font-serif text-base sm:text-lg font-bold tracking-wide">閱讀短文：畫壁</h2>
+                                <p class="text-[11px] text-indigobrand-100">改寫自清代蒲松齡《聊齋誌異》</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="toggleMobileArticle()" class="lg:hidden text-xs bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg font-bold text-white cursor-pointer">
+                            收合
+                        </button>
+                    </div>
+
+                    <div id="reading-article-body" class="p-5 sm:p-6 lg:max-h-[calc(100vh-12.5rem)] lg:overflow-y-auto custom-scrollbar space-y-4 text-[15px] sm:text-base text-slate-800 leading-[1.9] tracking-wide">
+                        <p class="indent-8">
+                            江西人孟龍潭與書生朱孝廉，有一天相約到一座古老的寺廟遊玩。大殿裡頭冷冷清清，只有兩側牆壁上畫滿了精美的壁畫，人物神態栩栩如生，彷彿隨時會從牆上走下來。朱孝廉在壁畫前駐足欣賞，目光被一位正在凌空散花的天女深深吸引，看得出了神。
+                        </p>
+                        <p class="indent-8">
+                            看著看著，朱孝廉忽然覺得身體一輕，整個人竟不由自主地飄進了壁畫之中！畫裡亭台樓閣連綿不絕，花木扶疏，宛如仙境。那位散花天女笑盈盈地迎上前來，將他帶入殿閣之中，兩人相談甚歡，便在畫中結為夫妻，度過了快樂的兩天。
+                        </p>
+                        <p class="indent-8">
+                            不料第三天，外面突然傳來沉重的腳步聲，原來是身穿金甲的天兵前來搜查私自闖入的凡人。天女大驚失色，連忙催促朱孝廉躲進床底下，千萬不可出聲。朱孝廉蜷縮在黑暗的床底，聽著外頭鎧甲鏗鏘作響，嚇得大氣也不敢喘一聲。直到天兵漸漸走遠，他才驚慌失措地往前一衝，竟「砰」的一聲從壁畫裡跌回大殿地上。
+                        </p>
+                        <p class="indent-8">
+                            一旁的孟龍潭剛才發現好友憑空消失，正感到納悶，忽然見他又跌坐回原地，驚訝得說不出話來。兩人抬頭再看牆上的壁畫，發現原本垂著少女辮子的散花天女，髮型竟然已經梳成了已婚婦人的髮髻！這時，寺裡的老和尚走過來，看著壁畫微笑點化他們：「<span class="font-bold text-indigobrand-800">幻由人生</span>。」朱孝廉與孟龍潭聽了若有所悟，便恭敬地拜別老和尚下山去了。
+                        </p>
+                    </div>
+                </aside>
+
+                <!-- 右側作答題目區 -->
+                <div class="lg:col-span-7">
+                    <form id="quiz-form" onsubmit="handleSubmitClick(event)">
+                        <div id="questions-container" class="space-y-5">
+                            <!-- 8 題題目卡片由 JS 動態渲染 -->
+                        </div>
+
+                        <!-- 提交試卷區塊 -->
+                        <div class="mt-7 bg-white p-6 sm:p-7 rounded-2xl shadow-xs border border-stone-200 text-center">
+                            <p class="text-xs sm:text-sm text-slate-500 font-medium mb-4">
+                                確認 8 道閱讀理解題皆已作答完成後，請點擊下方按鈕送出試卷。
+                            </p>
+                            <button type="submit" class="w-full sm:w-auto px-12 py-4 bg-indigobrand-700 hover:bg-indigobrand-800 active:scale-[0.99] text-white font-black rounded-2xl shadow-lg shadow-indigobrand-700/20 transition-all duration-200 text-base sm:text-lg inline-flex items-center justify-center gap-2.5 cursor-pointer">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>提交試卷</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. 成績結算畫面 (嚴格不顯示單題對錯、正確答案或任何文字解析) -->
+        <section id="result-screen" class="hidden">
+            <div class="bg-white rounded-3xl shadow-lg overflow-hidden text-center border border-stone-200 max-w-2xl mx-auto">
+                <div id="result-banner" class="bg-gradient-to-br from-indigobrand-700 to-indigobrand-800 text-white p-8 sm:p-10">
+                    <div id="result-icon-wrapper" class="w-20 h-20 bg-white/20 backdrop-blur-xs rounded-3xl flex items-center justify-center mx-auto mb-4 border border-white/30 text-4xl shadow-inner">
+                        <i class="fa-solid fa-trophy text-amber-300"></i>
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-black tracking-wide mb-1">測驗成績單</h2>
+                    <p class="text-indigobrand-100 text-sm font-medium">國小六上國語延伸閱讀｜《聊齋誌異》〈畫壁〉</p>
+                </div>
+
+                <div class="p-6 sm:p-10">
+                    <!-- 最終得分大字顯示 -->
+                    <div class="mb-6">
+                        <span class="text-xs font-bold text-slate-400 tracking-widest uppercase block mb-1">最終測驗得分</span>
+                        <div class="flex items-baseline justify-center gap-1.5">
+                            <span id="final-score" class="text-6xl sm:text-7xl font-black text-ink tracking-tight">0</span>
+                            <span class="text-xl sm:text-2xl font-bold text-slate-400">/ 100 分</span>
+                        </div>
+                    </div>
+
+                    <!-- 答對題數與作答總耗時 -->
+                    <div class="grid grid-cols-2 gap-3.5 max-w-md mx-auto mb-6">
+                        <div class="bg-parchment rounded-2xl p-4 border border-stone-200">
+                            <div class="text-xs font-bold text-slate-500 mb-1">答對題數</div>
+                            <div class="text-xl sm:text-2xl font-black text-indigobrand-700">
+                                <span id="correct-count">0</span> <span class="text-sm font-bold text-slate-500">/ 8 題</span>
+                            </div>
+                        </div>
+                        <div class="bg-parchment rounded-2xl p-4 border border-stone-200">
+                            <div class="text-xs font-bold text-slate-500 mb-1">作答總耗時</div>
+                            <div id="total-time" class="text-xl sm:text-2xl font-black text-ochrebrand-600 font-mono">
+                                00:00
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 鼓勵評語卡片 -->
+                    <div id="encouragement-box" class="p-4 sm:p-5 rounded-2xl text-base font-bold mb-8 max-w-md mx-auto leading-relaxed">
+                        <!-- 評語由 JS 動態填入 -->
+                    </div>
+
+                    <!-- 重新測驗按鈕 -->
+                    <button type="button" onclick="startQuiz()" class="w-full sm:w-auto px-8 py-4 bg-ink hover:bg-slate-800 active:scale-[0.99] text-white font-bold rounded-2xl shadow-md transition-all duration-200 inline-flex items-center justify-center gap-2.5 cursor-pointer">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>重新測驗（題目與選項將重新洗牌）</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 未作答確認彈窗 (Modal) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs px-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-stone-200 text-center">
+            <div class="w-14 h-14 rounded-2xl bg-ochrebrand-50 text-ochrebrand-600 border border-ochrebrand-500/30 flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 class="text-lg sm:text-xl font-black text-ink mb-2">尚有題目未作答！</h3>
+            <p id="modal-unanswered-msg" class="text-sm text-slate-600 leading-relaxed mb-6">
+                您還有題目尚未作答，確定要直接交卷嗎？
+            </p>
+            <div class="grid grid-cols-2 gap-3">
+                <button type="button" onclick="closeConfirmModal(true)" class="py-3 px-4 rounded-xl bg-indigobrand-700 hover:bg-indigobrand-800 text-white font-bold text-sm transition-colors cursor-pointer">
+                    繼續作答
+                </button>
+                <button type="button" onclick="confirmForceSubmit()" class="py-3 px-4 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-700 font-bold text-sm transition-colors cursor-pointer">
+                    確認交卷
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頁尾 -->
+    <footer class="bg-white border-t border-stone-200 py-4 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 text-center text-xs text-slate-400 font-medium">
+            國小六上國語延伸閱讀｜《聊齋誌異》〈畫壁〉閱讀理解測驗 ・ 本測驗已啟用防複製保護
+        </div>
+    </footer>
+
+    <!-- 核心程式邏輯 -->
+    <script>
+        /* =========================================================
+           一、全方位防複製與防作弊保護機制
+           ========================================================= */
+        let toastTimer = null;
+
+        function triggerProtectionToast() {
+            const toast = document.getElementById('protection-toast');
+            if (!toast) return;
+            toast.classList.remove('hidden');
+            toast.classList.remove('toast-active');
+            void toast.offsetWidth; // 強制重繪以重新觸發動畫
+            toast.classList.add('toast-active');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('toast-active');
+            }, 2200);
+        }
+
+        // 攔截右鍵選單、複製、剪下、貼上、文字選取與拖曳
+        ['contextmenu', 'copy', 'cut', 'paste', 'selectstart', 'dragstart'].forEach(evtName => {
+            document.addEventListener(evtName, function (e) {
+                e.preventDefault();
+                triggerProtectionToast();
+                return false;
+            }, true);
+        });
+
+        // 攔截複製與開發者快速鍵 (Ctrl/Cmd + C/X/A/U/S/P、F12、Ctrl+Shift+I/J/C)
+        document.addEventListener('keydown', function (e) {
+            const key = e.key.toLowerCase();
+            const isCtrlOrCmd = e.ctrlKey || e.metaKey;
+
+            if (e.key === 'F12') {
+                e.preventDefault();
+                triggerProtectionToast();
+                return false;
+            }
+
+            if (isCtrlOrCmd && ['c', 'x', 'a', 'u', 's', 'p'].includes(key)) {
+                e.preventDefault();
+                triggerProtectionToast();
+                return false;
+            }
+
+            if (isCtrlOrCmd && e.shiftKey && ['i', 'j', 'c'].includes(key)) {
+                e.preventDefault();
+                triggerProtectionToast();
+                return false;
+            }
+        }, true);
+
+        /* =========================================================
+           二、《聊齋誌異》〈畫壁〉8 題閱讀理解題庫（每題 12.5 分）
+           ========================================================= */
+        const quizBank = [
+            {
+                id: 1,
+                category: "情節細節",
+                question: "根據短文，朱孝廉與孟龍潭是在什麼地方看到那幅神奇的壁畫？",
+                correctAnswer: "一座冷清的古老寺廟大殿中",
+                options: [
+                    "一座冷清的古老寺廟大殿中",
+                    "熱鬧繁華的京城書畫店裡",
+                    "孟龍潭家中的書房牆壁上",
+                    "山林裡一座廢棄的涼亭中"
+                ]
+            },
+            {
+                id: 2,
+                category: "人物動機",
+                question: "朱孝廉之所以會「整個人飄進壁畫之中」，主要的原因是什麼？",
+                correctAnswer: "他被壁畫上一位散花天女深深吸引，看得出了神",
+                options: [
+                    "他被壁畫上一位散花天女深深吸引，看得出了神",
+                    "寺廟裡的老和尚施展法術將他推進壁畫裡",
+                    "孟龍潭在背後不小心推了他一把",
+                    "他為了躲避外頭突然下起的傾盆大雨"
+                ]
+            },
+            {
+                id: 3,
+                category: "情節細節",
+                question: "朱孝廉在壁畫世界裡度過兩天快樂時光後，發生了什麼突發狀況使他被迫躲藏？",
+                correctAnswer: "身穿金甲的天兵前來搜查私自闖入的凡人",
+                options: [
+                    "身穿金甲的天兵前來搜查私自闖入的凡人",
+                    "壁畫裡的亭台樓閣突然發生大火",
+                    "孟龍潭在畫外大聲呼喊他的名字",
+                    "天女的父親發現他並非畫中仙人"
+                ]
+            },
+            {
+                id: 4,
+                category: "情節理解",
+                question: "朱孝廉在畫中遇到危險時，躲在什麼地方，最後又是怎麼回到現實世界的？",
+                correctAnswer: "躲在床底下，等天兵走遠後驚慌往前一衝而跌出壁畫",
+                options: [
+                    "躲在床底下，等天兵走遠後驚慌往前一衝而跌出壁畫",
+                    "躲在花園假山後，由老和尚打開畫門拉他出來",
+                    "躲在屏風後面，閉上眼睛默念經文後醒來",
+                    "躲在書櫃裡，天女施法將他送回寺廟大殿"
+                ]
+            },
+            {
+                id: 5,
+                category: "細節推論",
+                question: "朱孝廉從壁畫跌回大殿後，兩人抬頭觀察壁畫，發現散花天女出現了什麼明顯變化？",
+                correctAnswer: "原本垂著的少女辮子，已梳成了已婚婦人的髮髻",
+                options: [
+                    "原本垂著的少女辮子，已梳成了已婚婦人的髮髻",
+                    "天女身上的彩色仙衣變成了樸素的白色長袍",
+                    "天女手裡原本捧著的花籃完全消失不見了",
+                    "天女在壁畫上的位置從左側移動到了右側"
+                ]
+            },
+            {
+                id: 6,
+                category: "主旨寓意",
+                question: "文末老和尚微笑點化兩人「幻由人生」，這句話想傳達什麼道理？",
+                correctAnswer: "世間種種奇幻境遇與執著，往往源自於人內心的妄念與想像",
+                options: [
+                    "世間種種奇幻境遇與執著，往往源自於人內心的妄念與想像",
+                    "只要擁有高超的繪畫技巧，就能創造出真實的世界",
+                    "遇到困難時只要躲起來，所有問題自然會迎刃而解",
+                    "古老寺廟的壁畫都具有讓人穿越時空的神奇魔力"
+                ]
+            },
+            {
+                id: 7,
+                category: "情節推論",
+                question: "文中描寫壁畫裡的天女髮型產生變化，這樣的安排在故事中有什麼作用？",
+                correctAnswer: "呼應朱孝廉在畫中與天女成婚的經歷，讓奇幻情節顯得既真實又耐人尋味",
+                options: [
+                    "呼應朱孝廉在畫中與天女成婚的經歷，讓奇幻情節顯得既真實又耐人尋味",
+                    "說明寺廟年久失修，牆壁上的顏料已經開始剝落變形",
+                    "暗示孟龍潭因為眼花而看錯了壁畫原本的圖案",
+                    "證明畫師在兩人離開大殿期間偷偷修改了壁畫內容"
+                ]
+            },
+            {
+                id: 8,
+                category: "文學連結",
+                question: "〈畫壁〉與國小六年級國語課本第十課〈戲術〉皆選自清代蒲松齡的《聊齋誌異》，這兩篇故事在寫作風格上有什麼共同特色？",
+                correctAnswer: "善於描寫奇幻、超自然或神乎其技的經歷，情節生動且引人驚奇",
+                options: [
+                    "善於描寫奇幻、超自然或神乎其技的經歷，情節生動且引人驚奇",
+                    "皆以三國時代的歷史戰爭與軍事謀略為主要題材",
+                    "都是透過對比表格來說明科學實驗的詳細步驟",
+                    "皆以第一人稱記錄作者自己童年居住在眷村的回憶"
+                ]
+            }
+        ];
+
+        /* =========================================================
+           三、測驗狀態管理與互動邏輯
+           ========================================================= */
+        let currentQuestions = [];
+        let answersMap = {}; // { displayNum: selectedOptionText }
+        let currentFocusNum = 1; // 1 ~ 8
+        let timerId = null;
+        let secondsElapsed = 0;
+        let firstUnansweredNum = null;
+        let isMobileArticleCollapsed = false;
+
+        // Fisher-Yates 洗牌演算法
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // 格式化時間為 MM:SS
+        function formatDuration(sec) {
+            const m = Math.floor(sec / 60).toString().padStart(2, '0');
+            const s = (sec % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function startTimer() {
+            stopTimer();
+            secondsElapsed = 0;
+            document.getElementById('timer-display').innerText = "00:00";
+            timerId = setInterval(() => {
+                secondsElapsed++;
+                document.getElementById('timer-display').innerText = formatDuration(secondsElapsed);
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerId) {
+                clearInterval(timerId);
+                timerId = null;
+            }
+        }
+
+        // 手機端展開/收合閱讀短文
+        function toggleMobileArticle() {
+            isMobileArticleCollapsed = !isMobileArticleCollapsed;
+            const bodyEl = document.getElementById('reading-article-body');
+            const labelEl = document.getElementById('article-toggle-label');
+            if (isMobileArticleCollapsed) {
+                bodyEl.classList.add('hidden', 'lg:block');
+                if (labelEl) labelEl.innerText = "展開短文";
+            } else {
+                bodyEl.classList.remove('hidden', 'lg:block');
+                if (labelEl) labelEl.innerText = "收合短文";
+            }
+        }
+
+        // 開始 / 重新測驗
+        function startQuiz() {
+            answersMap = {};
+            currentFocusNum = 1;
+            isMobileArticleCollapsed = false;
+            const bodyEl = document.getElementById('reading-article-body');
+            if (bodyEl) bodyEl.classList.remove('hidden', 'lg:block');
+            const labelEl = document.getElementById('article-toggle-label');
+            if (labelEl) labelEl.innerText = "收合短文";
+
+            // 洗牌題目與每題選項
+            const shuffledBank = shuffle(quizBank);
+            currentQuestions = shuffledBank.map((item, idx) => ({
+                displayNum: idx + 1,
+                category: item.category,
+                question: item.question,
+                correctAnswer: item.correctAnswer,
+                shuffledOptions: shuffle(item.options)
+            }));
+
+            renderQuickNav();
+            renderQuestions();
+            updateProgressUI();
+
+            // 切換畫面顯示
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            document.getElementById('header-controls').classList.remove('hidden');
+            document.getElementById('quick-nav-wrapper').classList.remove('hidden');
+
+            startTimer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 渲染 1~8 題號快速導覽方塊
+        function renderQuickNav() {
+            const grid = document.getElementById('quick-nav-grid');
+            grid.innerHTML = '';
+
+            currentQuestions.forEach(q => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `nav-pill-${q.displayNum}`;
+                btn.innerText = q.displayNum;
+                btn.onclick = () => jumpToQuestion(q.displayNum);
+                grid.appendChild(btn);
+            });
+            refreshQuickNavStyles();
+        }
+
+        // 更新所有題號方塊狀態
+        function refreshQuickNavStyles() {
+            currentQuestions.forEach(q => {
+                const btn = document.getElementById(`nav-pill-${q.displayNum}`);
+                if (!btn) return;
+
+                const isAnswered = Boolean(answersMap[q.displayNum]);
+                const isFocused = (q.displayNum === currentFocusNum);
+
+                let baseClasses = "h-8 rounded-lg text-xs font-black transition-all cursor-pointer flex items-center justify-center ";
+                if (isAnswered) {
+                    baseClasses += "bg-indigobrand-600 text-white border border-indigobrand-600 shadow-2xs ";
+                } else {
+                    baseClasses += "bg-white text-slate-600 border border-stone-300 hover:border-indigobrand-500 ";
+                }
+
+                if (isFocused) {
+                    baseClasses += "ring-2 ring-ochrebrand-500 ring-offset-1 ";
+                }
+
+                btn.className = baseClasses;
+            });
+        }
+
+        // 點擊題號快速跳題
+        function jumpToQuestion(qNum) {
+            currentFocusNum = qNum;
+            refreshQuickNavStyles();
+
+            const card = document.getElementById(`question-card-${qNum}`);
+            if (card) {
+                const offset = 135;
+                const topPos = card.getBoundingClientRect().top + window.pageYOffset - offset;
+                window.scrollTo({ top: topPos, behavior: 'smooth' });
+            }
+        }
+
+        // 渲染題目卡片
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            const optionBadges = ['①', '②', '③', '④'];
+
+            currentQuestions.forEach(q => {
+                const card = document.createElement('div');
+                card.id = `question-card-${q.displayNum}`;
+                card.className = "bg-white rounded-2xl shadow-xs p-5 sm:p-6 border border-stone-200 transition-all duration-200";
+                card.onclick = () => {
+                    if (currentFocusNum !== q.displayNum) {
+                        currentFocusNum = q.displayNum;
+                        refreshQuickNavStyles();
+                    }
+                };
+
+                let optionsHtml = '';
+                q.shuffledOptions.forEach((optText, idx) => {
+                    const inputId = `q_${q.displayNum}_opt_${idx}`;
+                    const escapedVal = optText.replace(/"/g, '&quot;');
+                    optionsHtml += `
+                        <div class="relative">
+                            <input type="radio"
+                                   id="${inputId}"
+                                   name="question_${q.displayNum}"
+                                   value="${escapedVal}"
+                                   class="custom-radio sr-only"
+                                   onchange="onSelectOption(${q.displayNum}, this.value)">
+                            <label for="${inputId}"
+                                   class="flex items-center gap-3.5 p-3.5 sm:p-4 rounded-xl border border-stone-200 cursor-pointer transition-all duration-150 hover:bg-parchment hover:border-stone-300 text-sm sm:text-base text-slate-700">
+                                <span class="option-badge w-7 h-7 sm:w-8 sm:h-8 rounded-lg border border-stone-300 flex items-center justify-center font-bold text-sm text-slate-500 shrink-0 transition-colors">
+                                    ${optionBadges[idx]}
+                                </span>
+                                <span class="leading-relaxed flex-grow">${optText}</span>
+                            </label>
+                        </div>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="inline-flex items-center bg-ink text-white font-black text-xs px-3 py-1 rounded-lg">
+                                第 ${q.displayNum} 題
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 bg-indigobrand-50 text-indigobrand-700 border border-indigobrand-200 font-bold text-xs px-2.5 py-1 rounded-lg">
+                                <i class="fa-solid fa-feather text-[10px]"></i>
+                                ${q.category}
+                            </span>
+                        </div>
+                        <span id="q-status-${q.displayNum}" class="text-xs font-bold text-slate-400 shrink-0">
+                            尚未作答
+                        </span>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-ink leading-relaxed mb-4">
+                        ${q.question}
+                    </h3>
+                    <div class="grid grid-cols-1 gap-2.5">
+                        ${optionsHtml}
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        // 選擇答案事件
+        function onSelectOption(qNum, selectedValue) {
+            answersMap[qNum] = selectedValue;
+            currentFocusNum = qNum;
+
+            const statusEl = document.getElementById(`q-status-${qNum}`);
+            if (statusEl) {
+                statusEl.innerText = "已作答";
+                statusEl.className = "text-xs font-bold text-indigobrand-700 shrink-0";
+            }
+
+            updateProgressUI();
+            refreshQuickNavStyles();
+        }
+
+        // 更新頂部進度條
+        function updateProgressUI() {
+            const count = Object.keys(answersMap).length;
+            const total = currentQuestions.length;
+            const percent = (count / total) * 100;
+            document.getElementById('answered-count').innerText = count;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+        }
+
+        // 點擊提交試卷
+        function handleSubmitClick(e) {
+            e.preventDefault();
+
+            const unanswered = [];
+            for (let i = 1; i <= currentQuestions.length; i++) {
+                if (!answersMap[i]) {
+                    unanswered.push(i);
+                }
+            }
+
+            if (unanswered.length > 0) {
+                firstUnansweredNum = unanswered[0];
+                document.getElementById('modal-unanswered-msg').innerHTML =
+                    `您還有 <strong class="text-ochrebrand-600">${unanswered.length} 題</strong>（第 ${unanswered.join('、')} 題）尚未作答，確定要直接交卷嗎？`;
+                const modal = document.getElementById('confirm-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                return;
+            }
+
+            finalizeAndShowResult();
+        }
+
+        // 關閉未作答提示視窗
+        function closeConfirmModal(jumpToFirst) {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+
+            if (jumpToFirst && firstUnansweredNum) {
+                jumpToQuestion(firstUnansweredNum);
+            }
+        }
+
+        // 確認強制交卷
+        function confirmForceSubmit() {
+            closeConfirmModal(false);
+            finalizeAndShowResult();
+        }
+
+        // 結算分數並切換至純成績畫面（無提示、無解析、無單題對錯）
+        function finalizeAndShowResult() {
+            stopTimer();
+
+            let correctCount = 0;
+            currentQuestions.forEach(q => {
+                if (answersMap[q.displayNum] === q.correctAnswer) {
+                    correctCount++;
+                }
+            });
+
+            // 總分 100 分計算（8 題，每題 12.5 分）
+            const rawScore = (correctCount / currentQuestions.length) * 100;
+            const finalScore = Number.isInteger(rawScore) ? rawScore : rawScore.toFixed(1);
+
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('header-controls').classList.add('hidden');
+            document.getElementById('quick-nav-wrapper').classList.add('hidden');
+
+            document.getElementById('final-score').innerText = finalScore;
+            document.getElementById('correct-count').innerText = correctCount;
+            document.getElementById('total-time').innerText = formatDuration(secondsElapsed);
+
+            const banner = document.getElementById('result-banner');
+            const iconBox = document.getElementById('result-icon-wrapper');
+            const feedbackBox = document.getElementById('encouragement-box');
+
+            if (rawScore >= 90) {
+                banner.className = "bg-gradient-to-br from-emerald-700 to-indigobrand-800 text-white p-8 sm:p-10";
+                iconBox.innerHTML = '<i class="fa-solid fa-crown text-amber-300"></i>';
+                feedbackBox.className = "p-4 sm:p-5 rounded-2xl text-base font-bold mb-8 max-w-md mx-auto leading-relaxed bg-emerald-50 text-emerald-800 border border-emerald-200";
+                feedbackBox.innerText = "太厲害了！完全掌握〈畫壁〉的故事細節與深層寓意！";
+            } else if (rawScore >= 75) {
+                banner.className = "bg-gradient-to-br from-indigobrand-600 to-indigobrand-800 text-white p-8 sm:p-10";
+                iconBox.innerHTML = '<i class="fa-solid fa-trophy text-amber-300"></i>';
+                feedbackBox.className = "p-4 sm:p-5 rounded-2xl text-base font-bold mb-8 max-w-md mx-auto leading-relaxed bg-indigobrand-50 text-indigobrand-800 border border-indigobrand-200";
+                feedbackBox.innerText = "表現很棒！閱讀理解力相當優秀，再細心一點就滿分囉！";
+            } else if (rawScore >= 60) {
+                banner.className = "bg-gradient-to-br from-sky-700 to-indigobrand-800 text-white p-8 sm:p-10";
+                iconBox.innerHTML = '<i class="fa-solid fa-award text-amber-200"></i>';
+                feedbackBox.className = "p-4 sm:p-5 rounded-2xl text-base font-bold mb-8 max-w-md mx-auto leading-relaxed bg-sky-50 text-sky-800 border border-sky-200";
+                feedbackBox.innerText = "順利通過！建議再重新細讀一次短文段落，會有更多收穫喔！";
+            } else {
+                banner.className = "bg-gradient-to-br from-ochrebrand-600 to-amber-800 text-white p-8 sm:p-10";
+                iconBox.innerHTML = '<i class="fa-solid fa-book-open-reader text-white"></i>';
+                feedbackBox.className = "p-4 sm:p-5 rounded-2xl text-base font-bold mb-8 max-w-md mx-auto leading-relaxed bg-ochrebrand-50 text-ochrebrand-800 border border-ochrebrand-500/30";
+                feedbackBox.innerText = "別氣餒，重新點擊測驗再仔細閱讀〈畫壁〉短文挑戰一次吧！";
+            }
+
+            document.getElementById('result-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
