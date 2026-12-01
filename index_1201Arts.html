@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>國小六年級藝術與人文素養線上測驗｜台灣鄉土畫家：席德進</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Noto Sans TC & Noto Serif TC -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans TC', 'sans-serif'],
+                        serif: ['Noto Serif TC', 'serif'],
+                    },
+                    colors: {
+                        parchment: '#F9F6F0',
+                        ink: '#1E293B',
+                        indigobrand: {
+                            50: '#F0F5F9',
+                            100: '#D9E5F0',
+                            200: '#B5CCE0',
+                            500: '#3B6E9C',
+                            600: '#2A557D',
+                            700: '#1E3F5E',
+                            800: '#162F47',
+                        },
+                        brickbrand: {
+                            50: '#FDF4F2',
+                            100: '#FAE3DD',
+                            200: '#F4C4B8',
+                            500: '#C4533B',
+                            600: '#A83F29',
+                            700: '#872F1D',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 全域防複製與禁止文字選取保護 */
+        * {
+            user-select: none !important;
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            -webkit-touch-callout: none !important;
+        }
+
+        /* 防列印保護：防止透過列印功能輸出文章與試題 */
+        @media print {
+            body {
+                display: none !important;
+            }
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #F9F6F0;
+            color: #1E293B;
+            scroll-behavior: smooth;
+        }
+
+        /* 選項選中狀態樣式 */
+        .custom-radio:checked + label {
+            border-color: #1E3F5E;
+            background-color: #F0F5F9;
+            color: #162F47;
+            font-weight: 700;
+            box-shadow: 0 4px 14px -3px rgba(30, 63, 94, 0.16);
+        }
+        .custom-radio:checked + label .option-badge {
+            background-color: #1E3F5E;
+            color: #FFFFFF;
+            border-color: #1E3F5E;
+        }
+
+        /* Toast 浮動氣泡動畫 */
+        @keyframes toastSlideUp {
+            0% { opacity: 0; transform: translate(-50%, 16px); }
+            100% { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-active {
+            animation: toastSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* 自訂細緻捲軸（桌面端並排閱讀區使用） */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #F1ECE1;
+            border-radius: 999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #C5B9A5;
+            border-radius: 999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #A69780;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-ink" oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;">
+
+    <!-- 防複製浮動提示氣泡 (Toast) -->
+    <div id="protection-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden pointer-events-none w-max max-w-[92vw]">
+        <div class="bg-slate-900/95 text-amber-300 border border-amber-400/40 px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-bold backdrop-blur-md">
+            <i class="fa-solid fa-shield-halved text-amber-400 text-base"></i>
+            <span>測驗作答中，已啟用防複製保護</span>
+        </div>
+    </div>
+
+    <!-- 頂部固定導覽與狀態列 -->
+    <header class="bg-white/95 backdrop-blur-md shadow-xs sticky top-0 z-30 border-b border-stone-200">
+        <div class="max-w-6xl mx-auto px-4 py-3">
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-2.5">
+                <!-- 測驗標題 -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigobrand-700 via-indigobrand-600 to-brickbrand-600 text-white flex items-center justify-center font-bold text-lg shadow-xs shrink-0">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="text-base sm:text-lg font-black text-ink tracking-tight">國小六年級藝術與人文素養線上測驗</h1>
+                            <span class="inline-flex items-center gap-1 bg-brickbrand-50 text-brickbrand-700 border border-brickbrand-500/30 text-[11px] font-bold px-2 py-0.5 rounded-md">
+                                <i class="fa-solid fa-lock text-[10px]"></i> 防複製保護中
+                            </span>
+                        </div>
+                        <p class="text-xs text-indigobrand-700 font-bold">台灣鄉土畫家：席德進（1923－1981）・共 8 題（滿分 100 分）</p>
+                    </div>
+                </div>
+
+                <!-- 作答中即時狀態列 -->
+                <div id="header-controls" class="hidden w-full lg:w-auto flex flex-wrap items-center justify-between lg:justify-end gap-2 bg-parchment px-3 py-1.5 rounded-xl border border-stone-200">
+                    <!-- 計時器 -->
+                    <div class="flex items-center gap-1.5 text-xs font-bold text-slate-600">
+                        <i class="fa-regular fa-clock text-brickbrand-600"></i>
+                        <span id="timer-display" class="font-mono text-sm text-ink">00:00</span>
+                    </div>
+                    <div class="h-4 w-px bg-stone-300"></div>
+                    <!-- 作答進度 -->
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold text-slate-600 whitespace-nowrap">
+                            已作答 <span id="answered-count" class="text-indigobrand-700 text-sm font-black">0</span> / 8
+                        </span>
+                        <div class="w-16 sm:w-20 bg-stone-200 h-2 rounded-full overflow-hidden">
+                            <div id="progress-bar" class="bg-indigobrand-600 h-full w-0 transition-all duration-300 rounded-full"></div>
+                        </div>
+                    </div>
+                    <div class="h-4 w-px bg-stone-300"></div>
+                    <!-- 全部展開 / 逐題專注雙模式切換鈕 -->
+                    <button type="button" id="view-mode-btn" onclick="toggleViewMode()" class="px-2.5 py-1 rounded-lg bg-white border border-stone-300 hover:border-indigobrand-600 text-xs font-bold text-indigobrand-700 flex items-center gap-1.5 shadow-2xs transition-colors cursor-pointer whitespace-nowrap">
+                        <i id="view-mode-icon" class="fa-solid fa-layer-group"></i>
+                        <span id="view-mode-label">逐題專注</span>
+                    </button>
+                    <!-- 手機/平板端快速展開/收合閱讀短文鈕 -->
+                    <button type="button" id="toggle-article-btn" onclick="toggleMobileArticle()" class="lg:hidden px-2.5 py-1 rounded-lg bg-brickbrand-50 border border-brickbrand-200 hover:border-brickbrand-600 text-xs font-bold text-brickbrand-700 flex items-center gap-1.5 shadow-2xs transition-colors cursor-pointer whitespace-nowrap">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span id="article-toggle-label">收合短文</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 題號快速導覽膠囊列 (1～8 題) -->
+            <div id="quick-nav-wrapper" class="hidden mt-3 pt-2.5 border-t border-stone-100">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div id="quick-nav-grid" class="grid grid-cols-8 gap-1.5 w-full sm:w-auto sm:min-w-[360px]">
+                        <!-- 1~8 題號膠囊按鈕由 JS 動態生成 -->
+                    </div>
+                    <div class="hidden sm:flex items-center gap-3 text-[11px] font-bold text-slate-500 pl-2 shrink-0">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-white border border-stone-300 inline-block"></span> 未作答</span>
+                        <span class="flex items-center gap-1 text-indigobrand-700"><span class="w-2.5 h-2.5 rounded-full bg-indigobrand-600 inline-block"></span> 已作答</span>
+                        <span class="flex items-center gap-1 text-brickbrand-600"><span class="w-2.5 h-2.5 rounded-full ring-2 ring-brickbrand-500 bg-white inline-block"></span> 目前題號</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- 1. 開始畫面 -->
+        <section id="start-screen" class="max-w-2xl mx-auto">
+            <div class="bg-white rounded-3xl shadow-md border border-stone-200 overflow-hidden">
+                <!-- 水彩與鄉土美學橫幅 -->
+                <div class="bg-gradient-to-br from-indigobrand-800 via-indigobrand-700 to-brickbrand-700 text-white p-7 sm:p-10 text-center">
+                    <div class="w-16 h-16 bg-white/15 backdrop-blur-xs rounded-2xl flex items-center justify-center mx-auto mb-4 border border-white/25 text-3xl shadow-inner">
+                        <i class="fa-solid fa-paintbrush text-amber-200"></i>
+                    </div>
+                    <span class="inline-block bg-white/15 text-amber-100 border border-white/20 text-xs font-bold px-3 py-1 rounded-full mb-2.5 tracking-wider">
+                        國小六年級視覺藝術與閱讀素養
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-black tracking-wide mb-2">台灣鄉土畫家：席德進</h2>
+                    <p class="text-indigobrand-100 text-sm font-medium">水氣淋漓的鄉土深情與東西美學融合・共 8 題（滿分 100 分）</p>
+                </div>
+
+                <!-- 測驗規格與須知 -->
+                <div class="p-6 sm:p-8">
+                    <div class="grid grid-cols-3 gap-3 mb-6">
+                        <div class="bg-parchment rounded-2xl p-3.5 text-center border border-stone-200">
+                            <div class="text-xs font-bold text-slate-400 mb-1">測驗題數</div>
+                            <div class="text-xl sm:text-2xl font-black text-ink">8 <span class="text-xs font-bold text-slate-500">題</span></div>
+                        </div>
+                        <div class="bg-parchment rounded-2xl p-3.5 text-center border border-stone-200">
+                            <div class="text-xs font-bold text-slate-400 mb-1">測驗滿分</div>
+                            <div class="text-xl sm:text-2xl font-black text-indigobrand-700">100 <span class="text-xs font-bold text-slate-500">分</span></div>
+                        </div>
+                        <div class="bg-parchment rounded-2xl p-3.5 text-center border border-stone-200">
+                            <div class="text-xs font-bold text-slate-400 mb-1">每題配分</div>
+                            <div class="text-lg sm:text-xl font-black text-brickbrand-600 mt-0.5">12.5 <span class="text-xs font-bold text-slate-500">分</span></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-indigobrand-50/80 rounded-2xl p-5 border border-indigobrand-100 mb-7 space-y-2.5">
+                        <h3 class="text-sm font-black text-indigobrand-800 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info text-indigobrand-600"></i>
+                            <span>測驗規則與作答說明</span>
+                        </h3>
+                        <ul class="text-sm text-slate-700 space-y-2 leading-relaxed">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-book-open-reader text-indigobrand-600 mt-1 shrink-0 text-xs"></i>
+                                <span><strong>文題並排與雙模式切換：</strong>測驗提供席德進生平與水彩技法短文（電腦版左文右題並排、手機版可隨時收合），並支援「全部展開」與「逐題專注」兩種作答模式。</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-shuffle text-indigobrand-600 mt-1 shrink-0 text-xs"></i>
+                                <span><strong>隨機洗牌題庫：</strong>每次開始或重新練習時，8 道素養單選題的順序與每題四個選項順序皆會重新洗牌。</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-shield-halved text-brickbrand-600 mt-1 shrink-0 text-xs"></i>
+                                <span><strong>防複製保護機制：</strong>測驗期間全面禁止反白選取文字、右鍵選單、複製貼上、列印及開發者快速鍵。</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-award text-indigobrand-700 mt-1 shrink-0 text-xs"></i>
+                                <span><strong>純成績結算（無提示、無解析）：</strong>作答過程不提供提示；交卷後僅顯示總分、答對題數、作答耗時與鼓勵評語。</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="startQuiz()" class="w-full py-4 bg-indigobrand-700 hover:bg-indigobrand-800 active:scale-[0.99] text-white font-black rounded-2xl shadow-lg shadow-indigobrand-700/20 transition-all duration-200 text-lg flex items-center justify-center gap-2.5 cursor-pointer">
+                        <i class="fa-solid fa-play"></i>
+                        <span>開始閱讀與測驗</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 測驗進行畫面（桌面端左文右題並排；手機/平板端上下配置可展開/收合短文） -->
+        <section id="quiz-screen" class="hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- 左側閱讀短文區 (桌面端 sticky 固定並排檢視) -->
+                <aside id="reading-article-panel" class="lg:col-span-5 lg:sticky lg:top-32 bg-white rounded-3xl shadow-xs border border-stone-200 overflow-hidden">
+                    <div class="bg-gradient-to-r from-indigobrand-800 via-indigobrand-700 to-brickbrand-700 text-white px-5 py-4 flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-book-open text-amber-200"></i>
+                            <div>
+                                <h2 class="font-serif text-base sm:text-lg font-bold tracking-wide">閱讀短文：水彩裡的台灣鄉土情</h2>
+                                <p class="text-[11px] text-indigobrand-100">台灣現代畫家・席德進（1923－1981）</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="toggleMobileArticle()" class="lg:hidden text-xs bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg font-bold text-white cursor-pointer">
+                            <span id="panel-collapse-text">收合</span>
+                        </button>
+                    </div>
+
+                    <div id="reading-article-body" class="p-5 sm:p-6 lg:max-h-[calc(100vh-12.5rem)] lg:overflow-y-auto custom-scrollbar space-y-4 text-[15px] sm:text-base text-slate-800 leading-[1.9] tracking-wide">
+                        <p class="indent-8">
+                            席德進（1923－1981）是台灣美術史上極具代表性的現代畫家。他早年曾隨藝術大師<span class="font-bold text-indigobrand-800">林風眠</span>習畫，在老師的啟發下，學會將西方現代繪畫的鮮明色彩與中國傳統水墨的意境結合在一起，為日後的創作奠定了兼融中西美學的深厚基礎。
+                        </p>
+                        <p class="indent-8">
+                            一九六〇年代，席德進曾前往歐美各國遊歷，接觸到普普藝術、抽象畫等西方前衛藝術思潮。然而，當他回到台灣後，卻深深被這片土地純樸而熱情的風土民情所感動。他決定不再只是追隨西方潮流，而是背起畫具走出畫室，深入台灣各地鄉間實地寫生，尋找真正屬於本土的藝術語言。
+                        </p>
+                        <p class="indent-8">
+                            為了畫出台灣多雨、潮濕又充滿生命力的空氣感，席德進開創了獨樹一幟的「<span class="font-bold text-indigobrand-800">席式水彩</span>」。他善用大筆刷豪邁揮灑，並巧妙運用水彩的「<span class="font-bold text-brickbrand-700">渲染法</span>」，趁著畫紙濕潤時讓水分與墨色自然暈開、交融，呈現出水氣淋漓、溫潤渾厚的視覺層次。
+                        </p>
+                        <p class="indent-8">
+                            他的足跡遍及淡水、九份、嘉義與彰化等地，畫筆下常見紅磚三合院古厝、廟宇飛簷，以及門神、布袋戲偶等民間藝術；同時他也創作了許多神韻生動的人物肖像，例如經典名作〈<span class="font-bold text-brickbrand-700">紅衣少年</span>〉，便以鮮明大膽的紅色上衣與沉穩背景形成強烈對比，展現台灣青少年的純真與堅毅。晚年即便罹患重病，席德進依然堅持記錄台灣古建築之美，呼籲大眾珍惜並保存珍貴的傳統文化。
+                        </p>
+                    </div>
+                </aside>
+
+                <!-- 右側作答題目區 -->
+                <div class="lg:col-span-7">
+                    <form id="quiz-form" onsubmit="handleSubmitClick(event)">
+                        <div id="questions-container" class="space-y-5">
+                            <!-- 8 題題目卡片由 JS 動態渲染 -->
+                        </div>
+
+                        <!-- 逐題專注模式專屬切換列 -->
+                        <div id="single-mode-controls" class="hidden mt-5 flex items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-stone-200 shadow-2xs">
+                            <button type="button" id="prev-q-btn" onclick="navigateSingleQuestion(-1)" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-bold text-sm flex items-center gap-2 transition-colors cursor-pointer">
+                                <i class="fa-solid fa-arrow-left"></i>
+                                <span>上一題</span>
+                            </button>
+                            <span id="single-mode-indicator" class="text-xs sm:text-sm font-black text-indigobrand-700">
+                                第 1 題 / 共 8 題
+                            </span>
+                            <button type="button" id="next-q-btn" onclick="navigateSingleQuestion(1)" class="px-4 py-2.5 rounded-xl bg-indigobrand-50 hover:bg-indigobrand-100 disabled:opacity-40 disabled:pointer-events-none text-indigobrand-700 font-bold text-sm flex items-center gap-2 transition-colors cursor-pointer">
+                                <span>下一題</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+                        <!-- 提交試卷區塊 -->
+                        <div class="mt-7 bg-white p-6 sm:p-7 rounded-2xl shadow-xs border border-stone-200 text-center">
+                            <p class="text-xs sm:text-sm text-slate-500 font-medium mb-4">
+                                確認 8 道素養測驗題皆已作答完成後，請點擊下方按鈕送出試卷。
+                            </p>
+                            <button type="submit" class="w-full sm:w-auto px-12 py-4 bg-indigobrand-700 hover:bg-indigobrand-800 active:scale-[0.99] text-white font-black rounded-2xl shadow-lg shadow-indigobrand-700/20 transition-all duration-200 text-base sm:text-lg inline-flex items-center justify-center gap-2.5 cursor-pointer">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>提交試卷</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. 成績結算畫面 (嚴格不顯示單題對錯、正確答案或任何文字解析) -->
+        <section id="result-screen" class="hidden">
+            <div class="bg-white rounded-3xl shadow-lg overflow-hidden text-center border border-stone-200 max-w-2xl mx-auto">
+                <div id="result-banner" class="bg-gradient-to-br from-indigobrand-700 to-indigobrand-800 text-white p-8 sm:p-10">
+                    <div id="result-icon-wrapper" class="w-20 h-20 bg-white/20 backdrop-blur-xs rounded-3xl flex items-center justify-center mx-auto mb-4 border border-white/30 text-4xl shadow-inner">
+                        <i class="fa-solid fa-trophy text-amber-300"></i>
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-black tracking-wide mb-1">測驗成績單</h2>
+                    <p class="text-indigobrand-100 text-sm font-medium">國小六年級藝術與人文素養線上測驗｜台灣鄉土畫家：席德進</p>
+                </div>
+
+                <div class="p-6 sm:p-10">
+                    <!-- 最終得分大字顯示 -->
+                    <div class="mb-6">
+                        <span class="text-xs font-bold text-slate-400 tracking-widest uppercase block mb-1">最終測驗得分</span>
+                        <div class="flex items-baseline justify-center gap-1.5">
+                            <span id="final-score" class="text-6xl sm:text-7xl font-black text-ink tracking-tight">0</span>
+                            <span class="text-xl sm:text-2xl font-bold text-slate-400">/ 100 分</span>
+                        </div>
+                    </div>
+
+                    <!-- 答對題數與作答總耗時 -->
+                    <div class="grid grid-cols-2 gap-3.5 max-w-md mx-auto mb-6">
+                        <div class="bg-parchment rounded-2xl p-4 border border-stone-200">
+                            <div class="text-xs font-bold text-slate-500 mb-1">答對題數</div>
+                            <div class="text-xl sm:text-2xl font-black text-indigobrand-700">
+                                <span id="correct-count">0</span> <span class="text-sm font-bold text-slate-500">/ 8 題</span>
+                            </div>
+                        </div>
+                        <div class="bg-parchment rounded-2xl p-4 border border-stone-200">
+                            <div class="text-xs font-bold text-slate-500 mb-1">作答總耗時</div>
+                            <div id="total-time" class="text-xl sm:text-2xl font-black text-brickbrand-600 font-mono">
+                                00:00
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 鼓勵評語卡片 -->
+                    <div id="encouragement-box" class="p-4 sm:p-5 rounded-2xl text-base font-bold mb-8 max-w-md mx-auto leading-relaxed">
+                        <!-- 評語由 JS 動態填入 -->
+                    </div>
+
+                    <!-- 重新測驗按鈕 -->
+                    <button type="button" onclick="startQuiz()" class="w-full sm:w-auto px-8 py-4 bg-ink hover:bg-slate-800 active:scale-[0.99] text-white font-bold rounded-2xl shadow-md transition-all duration-200 inline-flex items-center justify-center gap-2.5 cursor-pointer">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>重新測驗（題目與選項將重新洗牌）</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 未作答確認彈窗 (Modal) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs px-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-stone-200 text-center">
+            <div class="w-14 h-14 rounded-2xl bg-brickbrand-50 text-brickbrand-600 border border-brickbrand-500/30 flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 class="text-lg sm:text-xl font-black text-ink mb-2">尚有題目未作答！</h3>
+            <p id="modal-unanswered-msg" class="text-sm text-slate-600 leading-relaxed mb-6">
+                您還有題目尚未作答，確定要直接交卷嗎？
+            </p>
+            <div class="grid grid-cols-2 gap-3">
+                <button type="button" onclick="closeConfirmModal(true)" class="py-3 px-4 rounded-xl bg-indigobrand-700 hover:bg-indigobrand-800 text-white font-bold text-sm transition-colors cursor-pointer">
+                    繼續作答
+                </button>
+                <button type="button" onclick="confirmForceSubmit()" class="py-3 px-4 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-700 font-bold text-sm transition-colors cursor-pointer">
+                    確認交卷
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頁尾 -->
+    <footer class="bg-white border-t border-stone-200 py-4 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 text-center text-xs text-slate-400 font-medium">
+            國小六年級藝術與人文素養線上測驗｜台灣鄉土畫家：席德進 ・ 本測驗已啟用防複製保護
+        </div>
+    </footer>
+
+    <!-- 核心程式邏輯 -->
+    <script>
+        /* =========================================================
+           一、全方位防複製與防作弊保護機制
+           ========================================================= */
+        let toastTimer = null;
+
+        function triggerProtectionToast() {
+            const toast = document.getElementById('protection-toast');
+            if (!toast) return;
+            toast.classList.remove('hidden');
+            toast.classList.remove('toast-active');
+            void toast.offsetWidth; // 強制重繪以重新觸發動畫
+            toast.classList.add('toast-active');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('toast-active');
+            }, 2200);
+        }
+
+        // 攔截右鍵選單、複製、剪下、貼上、文字選取與拖曳
+        ['contextmenu', 'copy', 'cut', 'paste', 'selectstart', 'dragstart'].forEach(evtName => {
+            document.addEventListener(evtName, function (e) {
+                e.preventDefault();
+                triggerProtectionToast();
+                return false;
+            }, true);
+        });
+
+        // 攔截複製與開發者快速鍵 (Ctrl/Cmd + C/X/A/U/S/P、F12、Ctrl+Shift+I/J/C)
+        document.addEventListener('keydown', function (e) {
+            const key = e.key.toLowerCase();
+            const isCtrlOrCmd = e.ctrlKey || e.metaKey;
+
+            if (e.key === 'F12') {
+                e.preventDefault();
+                triggerProtectionToast();
+                return false;
+            }
+
+            if (isCtrlOrCmd && ['c', 'x', 'a', 'u', 's', 'p'].includes(key)) {
+                e.preventDefault();
+                triggerProtectionToast();
+                return false;
+            }
+
+            if (isCtrlOrCmd && e.shiftKey && ['i', 'j', 'c'].includes(key)) {
+                e.preventDefault();
+                triggerProtectionToast();
+                return false;
+            }
+        }, true);
+
+        /* =========================================================
+           二、席德進藝術與人文素養 8 題題庫（每題 12.5 分）
+           ========================================================= */
+        const quizBank = [
+            {
+                id: 1,
+                category: "技法辨識",
+                question: "席德進的水彩畫常給人水氣淋漓、溫潤交融的空氣感，他在作畫時主要運用了哪一種水彩技法與工具特色？",
+                correctAnswer: "使用大筆刷揮灑，並利用水分在紙上自然暈開的「渲染法」",
+                options: [
+                    "使用大筆刷揮灑，並利用水分在紙上自然暈開的「渲染法」",
+                    "用細畫筆一點一點點描的「點描法」",
+                    "完全不加水直接乾擦的「乾筆法」",
+                    "將厚重油彩堆疊成浮雕的「厚塗法」"
+                ]
+            },
+            {
+                id: 2,
+                category: "藝術歷程轉折",
+                question: "席德進在 1960 年代遊歷歐美回國後，創作方向發生了什麼重大轉變？",
+                correctAnswer: "從追隨西方前衛藝術，轉而走入台灣鄉間發掘本土風土之美",
+                options: [
+                    "從追隨西方前衛藝術，轉而走入台灣鄉間發掘本土風土之美",
+                    "決定放棄水彩創作，改為專門從事木頭雕刻",
+                    "認為台灣沒有藝術題材，決定永久定居歐洲",
+                    "只畫宮廷貴族肖像，不再畫平民百姓"
+                ]
+            },
+            {
+                id: 3,
+                category: "東西方美學融合",
+                question: "席德進的畫風被稱為「席式水彩」，是因為他成功融合了哪兩種藝術元素？",
+                correctAnswer: "西方繪畫的強烈色彩張力與中國傳統水墨的暈染筆法",
+                options: [
+                    "西方繪畫的強烈色彩張力與中國傳統水墨的暈染筆法",
+                    "日本浮世繪的版畫線條與非洲木雕的幾何造型",
+                    "古希臘雕塑的比例與埃及壁畫的側面畫法",
+                    "電腦數位繪圖技術與傳統剪紙工藝"
+                ]
+            },
+            {
+                id: 4,
+                category: "題材與文化保存",
+                question: "席德進走訪台灣各地寫生時，特別鍾愛描繪紅磚古厝、廟宇飛簷與門神。這展現了他什麼樣的藝術關懷？",
+                correctAnswer: "希望透過畫筆記錄即將消失的傳統建築，喚起人們對鄉土文化的珍惜",
+                options: [
+                    "希望透過畫筆記錄即將消失的傳統建築，喚起人們對鄉土文化的珍惜",
+                    "為了幫建築公司設計現代化的高樓大廈",
+                    "單純喜歡紅色顏料，覺得畫廟宇比較省時間",
+                    "想向國外證明台灣只有古代建築沒有現代城市"
+                ]
+            },
+            {
+                id: 5,
+                category: "色彩與人物賞析",
+                question: "在美術課欣賞席德進的名作〈紅衣少年〉時，老師引導大家觀察畫面色彩與人物神情。下列哪一項最符合這幅畫的藝術表現？",
+                correctAnswer: "以鮮明飽滿的紅衣與沉穩背景形成強烈對比，凸顯台灣少年的純真與生命力",
+                options: [
+                    "以鮮明飽滿的紅衣與沉穩背景形成強烈對比，凸顯台灣少年的純真與生命力",
+                    "整幅畫只使用黑、白、灰三種無彩色，表現悲傷哀愁的氣氛",
+                    "刻意將少年的五官塗抹模糊，讓人看不出他的表情",
+                    "背景畫滿了歐美現代都市的摩天大樓與霓虹燈"
+                ]
+            },
+            {
+                id: 6,
+                category: "寫生觀察素養",
+                question: "如果六年級的小美想學習席德進「深入鄉土寫生」的精神，為家鄉的老街或古厝畫一張水彩寫生，下列哪一種做法最合適？",
+                correctAnswer: "親自走訪現場觀察光影與建築細節，並融入自己對家鄉的情感",
+                options: [
+                    "親自走訪現場觀察光影與建築細節，並融入自己對家鄉的情感",
+                    "直接上網下載別人的照片，一模一樣描摹下來就好",
+                    "把古厝全部塗成螢光色，完全不觀察現場的磚瓦色彩",
+                    "閉上眼睛憑空想像，不需要去現場觀察環境"
+                ]
+            },
+            {
+                id: 7,
+                category: "師承與啟發",
+                question: "根據短文，席德進早年曾隨哪一位藝術大師習畫，進而奠定兼融中西美學的基礎？",
+                correctAnswer: "林風眠",
+                options: [
+                    "林風眠",
+                    "張大千",
+                    "齊白石",
+                    "畢卡索"
+                ]
+            },
+            {
+                id: 8,
+                category: "創作精神與態度",
+                question: "席德進晚年即使面對重病，依然堅持作畫並記錄台灣之美。這帶給我們什麼樣的生活啟示？",
+                correctAnswer: "對熱愛的事物保持執著與熱情，用行動守護家鄉的文化價值",
+                options: [
+                    "對熱愛的事物保持執著與熱情，用行動守護家鄉的文化價值",
+                    "畫畫一定要出國留學才能畫出好作品",
+                    "生病時應該把所有畫具都丟掉徹底放棄興趣",
+                    "只有畫得跟照片一模一樣才算真正的藝術家"
+                ]
+            }
+        ];
+
+        /* =========================================================
+           三、測驗狀態管理與雙模式互動邏輯
+           ========================================================= */
+        let currentQuestions = [];
+        let answersMap = {}; // { displayNum: selectedOptionText }
+        let currentFocusNum = 1; // 1 ~ 8
+        let viewMode = 'all'; // 'all' (全部展開) | 'single' (逐題專注)
+        let timerId = null;
+        let secondsElapsed = 0;
+        let firstUnansweredNum = null;
+        let isMobileArticleCollapsed = false;
+
+        // Fisher-Yates 洗牌演算法
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // 格式化時間為 MM:SS
+        function formatDuration(sec) {
+            const m = Math.floor(sec / 60).toString().padStart(2, '0');
+            const s = (sec % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function startTimer() {
+            stopTimer();
+            secondsElapsed = 0;
+            document.getElementById('timer-display').innerText = "00:00";
+            timerId = setInterval(() => {
+                secondsElapsed++;
+                document.getElementById('timer-display').innerText = formatDuration(secondsElapsed);
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerId) {
+                clearInterval(timerId);
+                timerId = null;
+            }
+        }
+
+        // 手機/平板端展開/收合閱讀短文
+        function toggleMobileArticle() {
+            isMobileArticleCollapsed = !isMobileArticleCollapsed;
+            const bodyEl = document.getElementById('reading-article-body');
+            const labelEl = document.getElementById('article-toggle-label');
+            const panelTextEl = document.getElementById('panel-collapse-text');
+
+            if (isMobileArticleCollapsed) {
+                bodyEl.classList.add('hidden', 'lg:block');
+                if (labelEl) labelEl.innerText = "展開短文";
+                if (panelTextEl) panelTextEl.innerText = "展開";
+            } else {
+                bodyEl.classList.remove('hidden', 'lg:block');
+                if (labelEl) labelEl.innerText = "收合短文";
+                if (panelTextEl) panelTextEl.innerText = "收合";
+            }
+        }
+
+        // 切換「全部展開 / 逐題專注」雙模式
+        function toggleViewMode() {
+            viewMode = (viewMode === 'all') ? 'single' : 'all';
+            applyViewModeUI();
+        }
+
+        function applyViewModeUI() {
+            const modeIcon = document.getElementById('view-mode-icon');
+            const modeLabel = document.getElementById('view-mode-label');
+            const singleControls = document.getElementById('single-mode-controls');
+
+            if (viewMode === 'single') {
+                modeIcon.className = "fa-solid fa-list-ul";
+                modeLabel.innerText = "全部展開";
+                singleControls.classList.remove('hidden');
+            } else {
+                modeIcon.className = "fa-solid fa-layer-group";
+                modeLabel.innerText = "逐題專注";
+                singleControls.classList.add('hidden');
+            }
+
+            currentQuestions.forEach(q => {
+                const card = document.getElementById(`question-card-${q.displayNum}`);
+                if (!card) return;
+                if (viewMode === 'single') {
+                    if (q.displayNum === currentFocusNum) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                } else {
+                    card.classList.remove('hidden');
+                }
+            });
+
+            updateSingleModeControls();
+            refreshQuickNavStyles();
+        }
+
+        function updateSingleModeControls() {
+            if (viewMode !== 'single') return;
+            const indicator = document.getElementById('single-mode-indicator');
+            const prevBtn = document.getElementById('prev-q-btn');
+            const nextBtn = document.getElementById('next-q-btn');
+
+            if (indicator) {
+                indicator.innerText = `第 ${currentFocusNum} 題 / 共 ${currentQuestions.length} 題`;
+            }
+            if (prevBtn) prevBtn.disabled = (currentFocusNum <= 1);
+            if (nextBtn) nextBtn.disabled = (currentFocusNum >= currentQuestions.length);
+        }
+
+        function navigateSingleQuestion(step) {
+            const target = currentFocusNum + step;
+            if (target >= 1 && target <= currentQuestions.length) {
+                jumpToQuestion(target);
+            }
+        }
+
+        // 開始 / 重新測驗
+        function startQuiz() {
+            answersMap = {};
+            currentFocusNum = 1;
+            viewMode = 'all';
+            isMobileArticleCollapsed = false;
+
+            const bodyEl = document.getElementById('reading-article-body');
+            if (bodyEl) bodyEl.classList.remove('hidden', 'lg:block');
+            const labelEl = document.getElementById('article-toggle-label');
+            if (labelEl) labelEl.innerText = "收合短文";
+            const panelTextEl = document.getElementById('panel-collapse-text');
+            if (panelTextEl) panelTextEl.innerText = "收合";
+
+            // 洗牌題目與每題選項
+            const shuffledBank = shuffle(quizBank);
+            currentQuestions = shuffledBank.map((item, idx) => ({
+                displayNum: idx + 1,
+                category: item.category,
+                question: item.question,
+                correctAnswer: item.correctAnswer,
+                shuffledOptions: shuffle(item.options)
+            }));
+
+            renderQuickNav();
+            renderQuestions();
+            applyViewModeUI();
+            updateProgressUI();
+
+            // 切換畫面顯示
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            document.getElementById('header-controls').classList.remove('hidden');
+            document.getElementById('quick-nav-wrapper').classList.remove('hidden');
+
+            startTimer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 渲染 1~8 題號快速導覽膠囊列
+        function renderQuickNav() {
+            const grid = document.getElementById('quick-nav-grid');
+            grid.innerHTML = '';
+
+            currentQuestions.forEach(q => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `nav-pill-${q.displayNum}`;
+                btn.innerText = q.displayNum;
+                btn.onclick = () => jumpToQuestion(q.displayNum);
+                grid.appendChild(btn);
+            });
+            refreshQuickNavStyles();
+        }
+
+        // 更新所有題號膠囊狀態
+        function refreshQuickNavStyles() {
+            currentQuestions.forEach(q => {
+                const btn = document.getElementById(`nav-pill-${q.displayNum}`);
+                if (!btn) return;
+
+                const isAnswered = Boolean(answersMap[q.displayNum]);
+                const isFocused = (q.displayNum === currentFocusNum);
+
+                let baseClasses = "h-8 rounded-full text-xs font-black transition-all cursor-pointer flex items-center justify-center ";
+                if (isAnswered) {
+                    baseClasses += "bg-indigobrand-600 text-white border border-indigobrand-600 shadow-2xs ";
+                } else {
+                    baseClasses += "bg-white text-slate-600 border border-stone-300 hover:border-indigobrand-500 ";
+                }
+
+                if (isFocused) {
+                    baseClasses += "ring-2 ring-brickbrand-500 ring-offset-1 ";
+                }
+
+                btn.className = baseClasses;
+            });
+        }
+
+        // 點擊題號快速跳題
+        function jumpToQuestion(qNum) {
+            currentFocusNum = qNum;
+
+            if (viewMode === 'single') {
+                applyViewModeUI();
+                const quizForm = document.getElementById('quiz-form');
+                if (quizForm) {
+                    const offset = 135;
+                    const topPos = quizForm.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+                }
+            } else {
+                refreshQuickNavStyles();
+                const card = document.getElementById(`question-card-${qNum}`);
+                if (card) {
+                    const offset = 135;
+                    const topPos = card.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+                }
+            }
+        }
+
+        // 渲染題目卡片
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            const optionBadges = ['①', '②', '③', '④'];
+
+            currentQuestions.forEach(q => {
+                const card = document.createElement('div');
+                card.id = `question-card-${q.displayNum}`;
+                card.className = "bg-white rounded-2xl shadow-xs p-5 sm:p-6 border border-stone-200 transition-all duration-200";
+                card.onclick = () => {
+                    if (currentFocusNum !== q.displayNum) {
+                        currentFocusNum = q.displayNum;
+                        refreshQuickNavStyles();
+                    }
+                };
+
+                let optionsHtml = '';
+                q.shuffledOptions.forEach((optText, idx) => {
+                    const inputId = `q_${q.displayNum}_opt_${idx}`;
+                    const escapedVal = optText.replace(/"/g, '&quot;');
+                    optionsHtml += `
+                        <div class="relative">
+                            <input type="radio"
+                                   id="${inputId}"
+                                   name="question_${q.displayNum}"
+                                   value="${escapedVal}"
+                                   class="custom-radio sr-only"
+                                   onchange="onSelectOption(${q.displayNum}, this.value)">
+                            <label for="${inputId}"
+                                   class="flex items-center gap-3.5 p-3.5 sm:p-4 rounded-xl border border-stone-200 cursor-pointer transition-all duration-150 hover:bg-parchment hover:border-stone-300 text-sm sm:text-base text-slate-700">
+                                <span class="option-badge w-7 h-7 sm:w-8 sm:h-8 rounded-lg border border-stone-300 flex items-center justify-center font-bold text-sm text-slate-500 shrink-0 transition-colors">
+                                    ${optionBadges[idx]}
+                                </span>
+                                <span class="leading-relaxed flex-grow">${optText}</span>
+                            </label>
+                        </div>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="inline-flex items-center bg-ink text-white font-black text-xs px-3 py-1 rounded-lg">
+                                第 ${q.displayNum} 題
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 bg-indigobrand-50 text-indigobrand-700 border border-indigobrand-200 font-bold text-xs px-2.5 py-1 rounded-lg">
+                                <i class="fa-solid fa-palette text-[10px]"></i>
+                                ${q.category}
+                            </span>
+                        </div>
+                        <span id="q-status-${q.displayNum}" class="text-xs font-bold text-slate-400 shrink-0">
+                            尚未作答
+                        </span>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-ink leading-relaxed mb-4">
+                        ${q.question}
+                    </h3>
+                    <div class="grid grid-cols-1 gap-2.5">
+                        ${optionsHtml}
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        // 選擇答案事件
+        function onSelectOption(qNum, selectedValue) {
+            answersMap[qNum] = selectedValue;
+            currentFocusNum = qNum;
+
+            const statusEl = document.getElementById(`q-status-${qNum}`);
+            if (statusEl) {
+                statusEl.innerText = "已作答";
+                statusEl.className = "text-xs font-bold text-indigobrand-700 shrink-0";
+            }
+
+            updateProgressUI();
+            refreshQuickNavStyles();
+        }
+
+        // 更新頂部進度條
+        function updateProgressUI() {
+            const count = Object.keys(answersMap).length;
+            const total = currentQuestions.length;
+            const percent = (count / total) * 100;
+            document.getElementById('answered-count').innerText = count;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+        }
+
+        // 點擊提交試卷
+        function handleSubmitClick(e) {
+            e.preventDefault();
+
+            const unanswered = [];
+            for (let i = 1; i <= currentQuestions.length; i++) {
+                if (!answersMap[i]) {
+                    unanswered.push(i);
+                }
+            }
+
+            if (unanswered.length > 0) {
+                firstUnansweredNum = unanswered[0];
+                document.getElementById('modal-unanswered-msg').innerHTML =
+                    `您還有 <strong class="text-brickbrand-600">${unanswered.length} 題</strong>（第 ${unanswered.join('、')} 題）尚未作答，確定要直接交卷嗎？`;
+                const modal = document.getElementById('confirm-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                return;
+            }
+
+            finalizeAndShowResult();
+        }
+
+        // 關閉未作答提示視窗
+        function closeConfirmModal(jumpToFirst) {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+
+            if (jumpToFirst && firstUnansweredNum) {
+                jumpToQuestion(firstUnansweredNum);
+            }
+        }
+
+        // 確認強制交卷
+        function confirmForceSubmit() {
+            closeConfirmModal(false);
+            finalizeAndShowResult();
+        }
+
+        // 結算分數並切換至純成績畫面（無提示、無解析、無單題對錯）
+        function finalizeAndShowResult() {
+            stopTimer();
+
+            let correctCount = 0;
+            currentQuestions.forEach(q => {
+                if (answersMap[q.displayNum] === q.correctAnswer) {
+                    correctCount++;
+                }
+            });
+
+            // 總分 100 分計算（8 題，每題 12.5 分）
+            const rawScore = (correctCount / currentQuestions.length) * 100;
+            const finalScore = Number.isInteger(rawScore) ? rawScore : rawScore.toFixed(1);
+
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('header-controls').classList.add('hidden');
+            document.getElementById('quick-nav-wrapper').classList.add('hidden');
+
+            document.getElementById('final-score').innerText = finalScore;
+            document.getElementById('correct-count').innerText = correctCount;
+            document.getElementById('total-time').innerText = formatDuration(secondsElapsed);
+
+            const banner = document.getElementById('result-banner');
+            const iconBox = document.getElementById('result-icon-wrapper');
+            const feedbackBox = document.getElementById('encouragement-box');
+
+            if (rawScore >= 90) {
+                banner.className = "bg-gradient-to-br from-emerald-700 to-indigobrand-800 text-white p-8 sm:p-10";
+                iconBox.innerHTML = '<i class="fa-solid fa-crown text-amber-300"></i>';
+                feedbackBox.className = "p-4 sm:p-5 rounded-2xl text-base font-bold mb-8 max-w-md mx-auto leading-relaxed bg-emerald-50 text-emerald-800 border border-emerald-200";
+                feedbackBox.innerText = "太棒了！你完全掌握席德進的水彩技法與台灣鄉土藝術精神！";
+            } else if (rawScore >= 75) {
+                banner.className = "bg-gradient-to-br from-indigobrand-600 to-indigobrand-800 text-white p-8 sm:p-10";
+                iconBox.innerHTML = '<i class="fa-solid fa-trophy text-amber-300"></i>';
+                feedbackBox.className = "p-4 sm:p-5 rounded-2xl text-base font-bold mb-8 max-w-md mx-auto leading-relaxed bg-indigobrand-50 text-indigobrand-800 border border-indigobrand-200";
+                feedbackBox.innerText = "表現非常優秀！藝術賞析與閱讀素養都很紮實，再細心一點就滿分囉！";
+            } else if (rawScore >= 60) {
+                banner.className = "bg-gradient-to-br from-sky-700 to-indigobrand-800 text-white p-8 sm:p-10";
+                iconBox.innerHTML = '<i class="fa-solid fa-award text-amber-200"></i>';
+                feedbackBox.className = "p-4 sm:p-5 rounded-2xl text-base font-bold mb-8 max-w-md mx-auto leading-relaxed bg-sky-50 text-sky-800 border border-sky-200";
+                feedbackBox.innerText = "順利通過！建議再重新細讀一次短文段落，會有更多收穫喔！";
+            } else {
+                banner.className = "bg-gradient-to-br from-brickbrand-600 to-amber-800 text-white p-8 sm:p-10";
+                iconBox.innerHTML = '<i class="fa-solid fa-book-open-reader text-white"></i>';
+                feedbackBox.className = "p-4 sm:p-5 rounded-2xl text-base font-bold mb-8 max-w-md mx-auto leading-relaxed bg-brickbrand-50 text-brickbrand-800 border border-brickbrand-500/30";
+                feedbackBox.innerText = "別氣餒，重新點擊測驗再仔細閱讀席德進的故事挑戰一次吧！";
+            }
+
+            document.getElementById('result-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
