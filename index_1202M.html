@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>國小六年級數學：速率應用與單位換算線上測驗</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* 全面禁止選取與複製文字 */
+        body, html, div, span, p, h1, h2, h3, table, th, td, label, button, svg, text {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+            -webkit-touch-callout: none !important;
+        }
+        /* 允許作答輸入框正常輸入 */
+        input {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+        #scratchpadCanvas {
+            touch-action: none;
+            cursor: crosshair;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col" oncontextmenu="return false;" oncopy="return false;" oncut="return false;" onselectstart="return false;" ondragstart="return false;">
+
+    <!-- 頂部導覽列 -->
+    <header class="bg-gradient-to-r from-cyan-700 via-teal-700 to-emerald-700 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/20 p-2 rounded-xl backdrop-blur-sm">
+                    <svg class="w-7 h-7 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-wide">國小六年級數學 • 速率應用與單位換算測驗</h1>
+                    <p class="text-xs text-teal-100">共 10 題，每題 10 分，總分 100 分（本測驗已啟用防複製保護）</p>
+                </div>
+            </div>
+
+            <button onclick="restartQuiz()" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-4 py-2 rounded-xl text-sm shadow-sm flex items-center gap-1.5 transition active:scale-95">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+                <span>重新測驗（隨機換題）</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 主要測驗區 -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- 左側題目區 (8 欄) -->
+        <div class="lg:col-span-8 flex flex-col gap-5">
+
+            <!-- 題號導覽與交卷列 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-col gap-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <span id="qNumberBadge" class="bg-teal-600 text-white text-sm font-bold px-3.5 py-1 rounded-xl">
+                            第 1 / 10 題
+                        </span>
+                        <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-300">
+                            本題 10 分
+                        </span>
+                        <span id="qTypeTag" class="text-xs font-bold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-lg border border-slate-200">
+                            速率應用
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <span id="answeredProgress" class="text-xs font-bold text-slate-500">已作答：0 / 10 題</span>
+                        <button id="btnSubmitQuiz" onclick="openSubmitConfirm()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-1.5 rounded-xl text-sm shadow transition active:scale-95">
+                            交卷看成績
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 1~10 題快速切換按鈕 -->
+                <div id="questionNavDots" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5 pt-2 border-t border-slate-100">
+                    <!-- 動態生成 -->
+                </div>
+            </div>
+
+            <!-- 交卷確認橫幅 -->
+            <div id="submitConfirmBar" class="hidden bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+                <div class="text-sm font-bold text-amber-900" id="submitConfirmText">
+                    確定要交卷嗎？交卷後將立即計算總分。
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="closeSubmitConfirm()" class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-bold hover:bg-slate-50">
+                        繼續作答
+                    </button>
+                    <button onclick="finalizeQuiz()" class="px-4 py-1.5 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 shadow-sm">
+                        確定交卷
+                    </button>
+                </div>
+            </div>
+
+            <!-- 成績單總覽卡片 (交卷後顯示，無任何解析) -->
+            <div id="scoreSummaryCard" class="hidden bg-white rounded-2xl p-6 shadow-md border-2 border-teal-600 flex flex-col gap-5">
+                <div class="bg-gradient-to-r from-teal-600 to-cyan-600 text-white rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <div class="text-xs uppercase tracking-wider text-teal-100 font-bold">測驗成績單</div>
+                        <div class="text-3xl sm:text-4xl font-black mt-1 flex items-baseline gap-2">
+                            總分：<span id="totalScoreText" class="text-5xl text-amber-300">0</span> 分 <span class="text-base font-normal text-teal-100">/ 滿分 100 分</span>
+                        </div>
+                        <p id="scoreSummarySub" class="text-sm text-teal-50 mt-1">答對 0 題 / 共 10 題</p>
+                    </div>
+                    <button onclick="restartQuiz()" class="bg-white text-teal-800 hover:bg-teal-50 font-bold px-5 py-3 rounded-xl shadow transition">
+                        重新測驗（隨機換題）
+                    </button>
+                </div>
+
+                <!-- 10 題對錯結果列表 -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                                <th class="py-2.5 px-3 text-center">題號</th>
+                                <th class="py-2.5 px-3 text-left">題型項目</th>
+                                <th class="py-2.5 px-3 text-center">你的答案</th>
+                                <th class="py-2.5 px-3 text-center">正確答案</th>
+                                <th class="py-2.5 px-3 text-center">得分</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scoreTableBody" class="divide-y divide-slate-100">
+                            <!-- 動態生成 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 題目作答主卡片 -->
+            <div id="questionMainCard" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 flex flex-col gap-6">
+                
+                <!-- 題目敘述 -->
+                <div id="questionPrompt" class="text-lg sm:text-xl font-bold text-slate-800 leading-relaxed">
+                    <!-- 動態插入題目 -->
+                </div>
+
+                <!-- 路線示意圖呈現區 (7-2 路線圖題專用) -->
+                <div id="mapDisplayArea" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4 flex justify-center">
+                    <!-- 動態插入路線圖 SVG -->
+                </div>
+
+                <!-- 選擇題作答區 -->
+                <div id="choiceOptionsContainer" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <!-- 動態產生選項按鈕 -->
+                </div>
+
+                <!-- 單一數值輸入作答區 -->
+                <div id="numericInputContainer" class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                    <label for="numericAnswerInput" class="block text-sm font-bold text-slate-700 mb-2">請輸入答案：</label>
+                    <div class="flex items-center gap-3">
+                        <div class="relative flex-grow max-w-[270px]">
+                            <input type="number" step="any" id="numericAnswerInput" placeholder="輸入數字"
+                                oninput="handleNumericInput(this.value)"
+                                onkeydown="if(event.key==='Enter') goNextQuestion()"
+                                class="w-full text-lg font-bold text-slate-800 bg-white border-2 border-slate-300 focus:border-teal-600 focus:outline-none rounded-xl px-4 py-2.5 pr-24 transition">
+                            <span id="unitText" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 font-bold text-sm">公里</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 交卷後的單題對錯標示（純對錯與正確答案，無解析） -->
+                <div id="postSubmitResultBanner" class="hidden rounded-xl p-3.5 text-sm font-bold border">
+                </div>
+
+                <!-- 上一題 / 下一題導覽按鈕 -->
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <button id="btnPrev" onclick="goPrevQuestion()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+                        ← 上一題
+                    </button>
+                    <span class="text-xs text-slate-400">作答內容自動保存</span>
+                    <button id="btnNext" onclick="goNextQuestion()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm transition">
+                        下一題 →
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 右側空白計算草稿紙 (4 欄) -->
+        <div class="lg:col-span-4 flex flex-col">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden flex flex-col">
+                <div class="bg-slate-100 px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+                    <span class="text-sm font-bold text-slate-800">✏️ 計算草稿紙</span>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="setPen('#1e293b', 2.5)" class="w-5 h-5 rounded-full bg-slate-800 border-2 border-white shadow ring-1 ring-slate-300" title="黑筆"></button>
+                        <button onclick="setPen('#0284c7', 2.5)" class="w-5 h-5 rounded-full bg-sky-600 border-2 border-white shadow" title="藍筆"></button>
+                        <button onclick="setPen('#e11d48', 2.5)" class="w-5 h-5 rounded-full bg-rose-600 border-2 border-white shadow" title="紅筆"></button>
+                        <button onclick="setEraser()" class="px-2 py-1 bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold rounded-lg transition">
+                            橡皮擦
+                        </button>
+                        <button onclick="clearPad()" class="px-2 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-lg transition">
+                            清除
+                        </button>
+                    </div>
+                </div>
+                <div class="p-3 bg-[#fffdf7]">
+                    <canvas id="scratchpadCanvas" class="w-full h-[380px] rounded-xl border border-slate-200 block"></canvas>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // =========================================================================
+        // 0. 全域防複製、防右鍵、防快捷鍵保護
+        // =========================================================================
+        document.addEventListener('keydown', function (e) {
+            if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a', 'u', 's', 'p'].includes(e.key.toLowerCase())) {
+                if (document.activeElement && document.activeElement.tagName === 'INPUT') {
+                    return;
+                }
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        // =========================================================================
+        // 1. 數學與隨機輔助工具
+        // =========================================================================
+        function cleanNum(n) {
+            return Math.round(n * 10000) / 10000;
+        }
+
+        function pick(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        // 繪製 7-2 ① 路線距離圖（學校、公園、超商、淑怡家）
+        function createRouteMapSVG(dSchoolPark, dHomePark, dHomeStore, dSchoolStore, dHomeSchool) {
+            return `
+            <svg viewBox="0 0 420 215" class="w-full max-w-[420px] h-auto">
+                <!-- 連線段 -->
+                <line x1="75" y1="45" x2="345" y2="45" stroke="#334155" stroke-width="2"/>
+                <line x1="345" y1="45" x2="345" y2="165" stroke="#334155" stroke-width="2"/>
+                <line x1="75" y1="45" x2="75" y2="145" stroke="#334155" stroke-width="2"/>
+                <line x1="75" y1="145" x2="345" y2="165" stroke="#334155" stroke-width="2"/>
+                <line x1="75" y1="45" x2="345" y2="165" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>
+
+                <!-- 節點圓點 -->
+                <circle cx="75" cy="45" r="5" fill="#0f172a"/>
+                <circle cx="345" cy="45" r="5" fill="#0f172a"/>
+                <circle cx="75" cy="145" r="5" fill="#0f172a"/>
+                <circle cx="345" cy="165" r="5" fill="#0f172a"/>
+
+                <!-- 地點標籤徽章 -->
+                <rect x="45" y="12" width="60" height="24" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+                <text x="75" y="28" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">學校</text>
+
+                <rect x="315" y="12" width="60" height="24" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+                <text x="345" y="28" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">公園</text>
+
+                <rect x="45" y="155" width="60" height="24" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                <text x="75" y="171" text-anchor="middle" font-size="13" font-weight="bold" fill="#78350f">超商</text>
+
+                <rect x="310" y="175" width="70" height="24" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+                <text x="345" y="191" text-anchor="middle" font-size="13" font-weight="bold" fill="#881337">淑怡家</text>
+
+                <!-- 距離數字標註 -->
+                <rect x="172" y="33" width="76" height="22" rx="4" fill="#f8fafc"/>
+                <text x="210" y="48" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">${dSchoolPark} 公尺</text>
+
+                <rect x="352" y="94" width="66" height="22" rx="4" fill="#f8fafc"/>
+                <text x="385" y="109" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">${dHomePark} 公尺</text>
+
+                <rect x="4" y="84" width="66" height="22" rx="4" fill="#f8fafc"/>
+                <text x="37" y="99" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">${dSchoolStore} 公尺</text>
+
+                <rect x="168" y="146" width="76" height="22" rx="4" fill="#f8fafc"/>
+                <text x="206" y="161" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">${dHomeStore} 公尺</text>
+
+                <rect x="175" y="92" width="76" height="22" rx="4" fill="#f8fafc"/>
+                <text x="213" y="107" text-anchor="middle" font-size="13" font-weight="bold" fill="#475569">${dHomeSchool} 公尺</text>
+            </svg>`;
+        }
+
+        // =========================================================================
+        // 2. 10 題隨機出題引擎（嚴格對應圖片 7-①~④ 與 7-2 ①~②，每題 10 分）
+        // =========================================================================
+        function build10Questions() {
+            const questions = [];
+
+            // --- 第 1 題：【7-① 速率 × 時間 ＝ 距離】 ---
+            {
+                const speed = pick([75, 80, 85, 90, 95]);
+                const time = pick([1.5, 2.4, 2.5, 3.2, 3.5]);
+                const ans = cleanNum(speed * time);
+                questions.push({
+                    id: 1,
+                    type: 'num',
+                    tag: '速率應用 • 求總距離',
+                    prompt: `爸爸在高速公路上以每小時 <strong>${speed} 公里</strong>的速率開了 <strong>${time} 小時</strong>，爸爸共開了幾公里？`,
+                    mapSVG: '',
+                    answer: ans,
+                    unit: '公里',
+                    correctDisplay: `${ans} 公里`
+                });
+            }
+
+            // --- 第 2 題：【7-② 距離 ÷ 速率 ＝ 時間】 ---
+            {
+                const configs = [
+                    { speed: 1.3, time: 50 },
+                    { speed: 1.2, time: 45 },
+                    { speed: 1.4, time: 50 },
+                    { speed: 1.5, time: 48 },
+                    { speed: 1.6, time: 45 },
+                    { speed: 1.8, time: 35 }
+                ];
+                const cfg = pick(configs);
+                const dist = cleanNum(cfg.speed * cfg.time);
+                questions.push({
+                    id: 2,
+                    type: 'num',
+                    tag: '速率應用 • 求花費時間',
+                    prompt: `蝸牛每秒鐘可以爬行 <strong>${cfg.speed} 公分</strong>，以這樣的速率爬行了 <strong>${dist} 公分</strong>，需要花幾秒鐘？`,
+                    mapSVG: '',
+                    answer: cfg.time,
+                    unit: '秒鐘',
+                    correctDisplay: `${cfg.time} 秒鐘`
+                });
+            }
+
+            // --- 第 3 題：【7-③ 固定速率下，時間改變求距離】 ---
+            {
+                const configs = [
+                    { d1: 6000, t1: 20, t2: 40, ans: 12000 },
+                    { d1: 4500, t1: 15, t2: 45, ans: 13500 },
+                    { d1: 4800, t1: 16, t2: 40, ans: 12000 },
+                    { d1: 5000, t1: 20, t2: 50, ans: 12500 },
+                    { d1: 3600, t1: 12, t2: 30, ans: 9000 }
+                ];
+                const cfg = pick(configs);
+                questions.push({
+                    id: 3,
+                    type: 'num',
+                    tag: '速率應用 • 固定速率求距離',
+                    prompt: `姐姐騎腳踏車 <strong>${cfg.d1} 公尺</strong>要花 <strong>${cfg.t1} 分鐘</strong>，若她以相同速率騎 <strong>${cfg.t2} 分鐘</strong>，是騎了幾公尺？`,
+                    mapSVG: '',
+                    answer: cfg.ans,
+                    unit: '公尺',
+                    correctDisplay: `${cfg.ans} 公尺`
+                });
+            }
+
+            // --- 第 4 題：【7-④ 固定速率下，距離改變求時間】 ---
+            {
+                const configs = [
+                    { d1: 12, t1: 30, d2: 36, ans: 90 },
+                    { d1: 15, t1: 25, d2: 45, ans: 75 },
+                    { d1: 16, t1: 24, d2: 40, ans: 60 },
+                    { d1: 14, t1: 35, d2: 28, ans: 70 },
+                    { d1: 18, t1: 27, d2: 42, ans: 63 }
+                ];
+                const cfg = pick(configs);
+                questions.push({
+                    id: 4,
+                    type: 'num',
+                    tag: '速率應用 • 固定速率求時間',
+                    prompt: `賞鯨船航行 <strong>${cfg.d1} 公里</strong>要花 <strong>${cfg.t1} 分鐘</strong>，用相同的速率航行 <strong>${cfg.d2} 公里</strong>，要花幾分鐘？`,
+                    mapSVG: '',
+                    answer: cfg.ans,
+                    unit: '分鐘',
+                    correctDisplay: `${cfg.ans} 分鐘`
+                });
+            }
+
+            // 共用一組乾淨隨機的路線距離（供第 5、6、7 題路線圖使用）
+            const mapCfg = pick([
+                { sp: 390, hp: 180, hs: 400, ss: 120, hsch: 440, minPark: 3, secAns: 1, hrStore: 0.1, minStoreAns: 66.67, exactStore: false },
+                { sp: 360, hp: 180, hs: 420, ss: 150, hsch: 450, minPark: 3, secAns: 1, hrStore: 0.1, minStoreAns: 70, exactStore: true },
+                { sp: 450, hp: 240, hs: 480, ss: 120, hsch: 510, minPark: 4, secAns: 1, hrStore: 0.1, minStoreAns: 80, exactStore: true },
+                { sp: 420, hp: 300, hs: 540, ss: 180, hsch: 600, minPark: 5, secAns: 1, hrStore: 0.15, minStoreAns: 60, exactStore: true },
+                { sp: 480, hp: 360, hs: 600, ss: 160, hsch: 640, minPark: 4, secAns: 1.5, hrStore: 0.2, minStoreAns: 50, exactStore: true }
+            ]);
+            // 強制選用能整除的組合（排除第一個非整除項）
+            const cleanMapCfg = mapCfg.exactStore ? mapCfg : { sp: 360, hp: 180, hs: 420, ss: 150, hsch: 450, minPark: 3, secAns: 1, hrStore: 0.1, minStoreAns: 70 };
+            const sharedMapSVG = createRouteMapSVG(cleanMapCfg.sp, cleanMapCfg.hp, cleanMapCfg.hs, cleanMapCfg.ss, cleanMapCfg.hsch);
+
+            // --- 第 5 題：【7-2 ①(1) 路線圖：分速換算秒速】 ---
+            {
+                questions.push({
+                    id: 5,
+                    type: 'num',
+                    tag: '路線圖與單位換算 • 秒速',
+                    prompt: `看圖做做看：淑怡從<strong>家裡走到公園</strong>要 <strong>${cleanMapCfg.minPark} 分鐘</strong>，請問她的<strong>秒速</strong>是多少公尺？`,
+                    mapSVG: sharedMapSVG,
+                    answer: cleanMapCfg.secAns,
+                    unit: '公尺/秒',
+                    correctDisplay: `${cleanMapCfg.secAns} 公尺/秒`
+                });
+            }
+
+            // --- 第 6 題：【7-2 ①(2) 路線圖：小時換算時速與分速】 ---
+            {
+                questions.push({
+                    id: 6,
+                    type: 'num',
+                    tag: '路線圖與單位換算 • 分速',
+                    prompt: `看圖做做看：淑怡從<strong>家裡走到超商</strong>要 <strong>${cleanMapCfg.hrStore} 小時</strong>，請問她的<strong>分速</strong>是多少公尺？`,
+                    mapSVG: sharedMapSVG,
+                    answer: cleanMapCfg.minStoreAns,
+                    unit: '公尺/分',
+                    correctDisplay: `${cleanMapCfg.minStoreAns} 公尺/分`
+                });
+            }
+
+            // --- 第 7 題：【7-2 ①(3) 路線圖：秒速與時速比較誰先到達】 ---
+            {
+                const raceConfigs = [
+                    { secSpeed: 0.8, hrSpeed: 2700, winner: '丹丹' }, // 0.8 m/s = 2880 m/h > 2700 m/h
+                    { secSpeed: 0.7, hrSpeed: 2880, winner: '明耀' }, // 0.7 m/s = 2520 m/h < 2880 m/h
+                    { secSpeed: 0.9, hrSpeed: 3060, winner: '丹丹' }, // 0.9 m/s = 3240 m/h > 3060 m/h
+                    { secSpeed: 0.75, hrSpeed: 2880, winner: '明耀' } // 0.75 m/s = 2700 m/h < 2880 m/h
+                ];
+                const rc = pick(raceConfigs);
+                const opts = ['丹丹', '明耀', '兩人同時到達'];
+
+                questions.push({
+                    id: 7,
+                    type: 'choice',
+                    tag: '速率單位比較 • 誰先到達',
+                    prompt: `看圖做做看：學校到公園的距離是 <strong>${cleanMapCfg.sp} 公尺</strong>，丹丹走路的<strong>秒速是 ${rc.secSpeed} 公尺</strong>，明耀走路的<strong>時速是 ${rc.hrSpeed} 公尺</strong>，兩人同時從公園出發，誰會先到達學校？`,
+                    mapSVG: sharedMapSVG,
+                    options: opts,
+                    correctIndex: opts.indexOf(rc.winner),
+                    correctDisplay: rc.winner
+                });
+            }
+
+            // --- 第 8 題：【7-2 ②(1) 公里/時 換算 公里/分】 ---
+            {
+                const kmPerMin = pick([1.5, 2, 2.5, 3, 3.5]);
+                const kmPerHr = cleanNum(kmPerMin * 60);
+                questions.push({
+                    id: 8,
+                    type: 'num',
+                    tag: '速率單位換算 • 時速→分速',
+                    prompt: `填填看：<strong>${kmPerHr} 公里／時</strong> ＝（　　）<strong>公里／分</strong>`,
+                    mapSVG: '',
+                    answer: kmPerMin,
+                    unit: '公里/分',
+                    correctDisplay: `${kmPerMin} 公里/分`
+                });
+            }
+
+            // --- 第 9 題：【7-2 ②(2)(3) 公尺/分 或 時速 換算 公尺/秒】 ---
+            {
+                if (Math.random() < 0.5) {
+                    const mPerSec = pick([18, 22, 24, 25, 28, 32]);
+                    const mPerMin = mPerSec * 60;
+                    questions.push({
+                        id: 9,
+                        type: 'num',
+                        tag: '速率單位換算 • 分速→秒速',
+                        prompt: `填填看：<strong>${mPerMin} 公尺／分</strong> ＝（　　）<strong>公尺／秒</strong>`,
+                        mapSVG: '',
+                        answer: mPerSec,
+                        unit: '公尺/秒',
+                        correctDisplay: `${mPerSec} 公尺/秒`
+                    });
+                } else {
+                    const mPerSec = pick([2, 3, 4, 5, 6]);
+                    const mPerHr = mPerSec * 3600;
+                    questions.push({
+                        id: 9,
+                        type: 'num',
+                        tag: '速率單位換算 • 時速→秒速',
+                        prompt: `填填看：<strong>時速 ${mPerHr} 公尺</strong> ＝ <strong>秒速</strong>（　　）<strong>公尺</strong>`,
+                        mapSVG: '',
+                        answer: mPerSec,
+                        unit: '公尺',
+                        correctDisplay: `${mPerSec} 公尺`
+                    });
+                }
+            }
+
+            // --- 第 10 題：【7-2 ②(4) 時速（公里）換算 分速（公尺）】 ---
+            {
+                const kmPerHr = pick([36, 45, 54, 63, 72, 90]);
+                // 時速 km -> 分速 m : km * 1000 / 60
+                const mPerMin = cleanNum((kmPerHr * 1000) / 60);
+                questions.push({
+                    id: 10,
+                    type: 'num',
+                    tag: '速率單位換算 • 複合單位換算',
+                    prompt: `填填看：<strong>時速 ${kmPerHr} 公里</strong> ＝ <strong>分速</strong>（　　）<strong>公尺</strong>`,
+                    mapSVG: '',
+                    answer: mPerMin,
+                    unit: '公尺',
+                    correctDisplay: `${mPerMin} 公尺`
+                });
+            }
+
+            return questions;
+        }
+
+        // =========================================================================
+        // 3. 測驗狀態與介面控制（10 題共 100 分，無解析）
+        // =========================================================================
+        let quizQuestions = [];
+        let userAnswers = Array(10).fill(null);
+        let currentIdx = 0;
+        let isSubmitted = false;
+
+        function startQuiz() {
+            quizQuestions = build10Questions();
+            userAnswers = Array(10).fill(null);
+            currentIdx = 0;
+            isSubmitted = false;
+
+            document.getElementById('scoreSummaryCard').classList.add('hidden');
+            document.getElementById('submitConfirmBar').classList.add('hidden');
+            document.getElementById('btnSubmitQuiz').classList.remove('hidden');
+
+            renderNavDots();
+            updateAnsweredCount();
+            renderCurrentQuestion();
+        }
+
+        function restartQuiz() {
+            clearPad();
+            startQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function isQuestionAnswered(idx) {
+            const q = quizQuestions[idx];
+            const val = userAnswers[idx];
+            if (q.type === 'choice') {
+                return val !== null && val !== undefined;
+            }
+            return val !== null && String(val).trim() !== '';
+        }
+
+        function isQuestionCorrect(idx) {
+            const q = quizQuestions[idx];
+            const val = userAnswers[idx];
+            if (q.type === 'choice') {
+                return val === q.correctIndex;
+            }
+            const parsed = parseFloat(val);
+            return !isNaN(parsed) && Math.abs(parsed - q.answer) < 0.015;
+        }
+
+        function formatUserAnswer(idx) {
+            const q = quizQuestions[idx];
+            const val = userAnswers[idx];
+            if (!isQuestionAnswered(idx)) return '未作答';
+            if (q.type === 'choice') {
+                return q.options[val];
+            }
+            return `${val} ${q.unit}`;
+        }
+
+        function updateAnsweredCount() {
+            let count = 0;
+            for (let i = 0; i < 10; i++) {
+                if (isQuestionAnswered(i)) count++;
+            }
+            document.getElementById('answeredProgress').textContent = `已作答：${count} / 10 題`;
+        }
+
+        function renderNavDots() {
+            const container = document.getElementById('questionNavDots');
+            container.innerHTML = '';
+
+            for (let i = 0; i < 10; i++) {
+                const btn = document.createElement('button');
+                btn.textContent = `第${i + 1}題`;
+                let cls = "py-1.5 rounded-lg text-xs font-bold border transition ";
+
+                if (isSubmitted) {
+                    const correct = isQuestionCorrect(i);
+                    if (correct) {
+                        cls += (i === currentIdx)
+                            ? "bg-emerald-600 text-white border-emerald-700 ring-2 ring-emerald-300"
+                            : "bg-emerald-100 text-emerald-800 border-emerald-300";
+                    } else {
+                        cls += (i === currentIdx)
+                            ? "bg-rose-600 text-white border-rose-700 ring-2 ring-rose-300"
+                            : "bg-rose-100 text-rose-800 border-rose-300";
+                    }
+                } else {
+                    if (i === currentIdx) {
+                        cls += "bg-teal-600 text-white border-teal-700 shadow-sm";
+                    } else if (isQuestionAnswered(i)) {
+                        cls += "bg-teal-50 text-teal-800 border-teal-300";
+                    } else {
+                        cls += "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100";
+                    }
+                }
+
+                btn.className = cls;
+                btn.onclick = () => {
+                    currentIdx = i;
+                    renderCurrentQuestion();
+                    renderNavDots();
+                };
+                container.appendChild(btn);
+            }
+        }
+
+        function renderCurrentQuestion() {
+            const q = quizQuestions[currentIdx];
+            document.getElementById('qNumberBadge').textContent = `第 ${currentIdx + 1} / 10 題`;
+            document.getElementById('qTypeTag').textContent = q.tag;
+            document.getElementById('questionPrompt').innerHTML = q.prompt;
+
+            const mapArea = document.getElementById('mapDisplayArea');
+            if (q.mapSVG) {
+                mapArea.classList.remove('hidden');
+                mapArea.innerHTML = q.mapSVG;
+            } else {
+                mapArea.classList.add('hidden');
+                mapArea.innerHTML = '';
+            }
+
+            const choiceBox = document.getElementById('choiceOptionsContainer');
+            const numBox = document.getElementById('numericInputContainer');
+            const postBanner = document.getElementById('postSubmitResultBanner');
+
+            if (q.type === 'choice') {
+                choiceBox.classList.remove('hidden');
+                numBox.classList.add('hidden');
+                choiceBox.innerHTML = '';
+
+                q.options.forEach((optText, optIdx) => {
+                    const btn = document.createElement('button');
+                    const selected = userAnswers[currentIdx] === optIdx;
+
+                    let btnCls = "w-full text-center px-4 py-3.5 rounded-xl border-2 font-bold text-base transition ";
+                    if (isSubmitted) {
+                        if (optIdx === q.correctIndex) {
+                            btnCls += "bg-emerald-50 border-emerald-500 text-emerald-900";
+                        } else if (selected && optIdx !== q.correctIndex) {
+                            btnCls += "bg-rose-50 border-rose-500 text-rose-900";
+                        } else {
+                            btnCls += "bg-slate-50 border-slate-200 text-slate-500";
+                        }
+                        btn.disabled = true;
+                    } else {
+                        if (selected) {
+                            btnCls += "bg-teal-50 border-teal-600 text-teal-900 shadow-sm";
+                        } else {
+                            btnCls += "bg-white border-slate-200 hover:border-teal-400 text-slate-700";
+                        }
+                        btn.onclick = () => {
+                            userAnswers[currentIdx] = optIdx;
+                            updateAnsweredCount();
+                            renderCurrentQuestion();
+                            renderNavDots();
+                        };
+                    }
+
+                    btn.className = btnCls;
+                    btn.textContent = optText;
+                    choiceBox.appendChild(btn);
+                });
+            } else {
+                choiceBox.classList.add('hidden');
+                numBox.classList.remove('hidden');
+                document.getElementById('unitText').textContent = q.unit;
+
+                const inputEl = document.getElementById('numericAnswerInput');
+                inputEl.value = userAnswers[currentIdx] !== null ? userAnswers[currentIdx] : '';
+                inputEl.disabled = isSubmitted;
+            }
+
+            if (isSubmitted) {
+                postBanner.classList.remove('hidden');
+                const correct = isQuestionCorrect(currentIdx);
+                const userDisp = formatUserAnswer(currentIdx);
+
+                if (correct) {
+                    postBanner.className = "rounded-xl p-3.5 text-sm font-bold border bg-emerald-50 border-emerald-300 text-emerald-800";
+                    postBanner.innerHTML = `⭕ 答對（+10 分）｜正確答案：${q.correctDisplay}`;
+                } else {
+                    postBanner.className = "rounded-xl p-3.5 text-sm font-bold border bg-rose-50 border-rose-300 text-rose-800";
+                    postBanner.innerHTML = `❌ 答錯（0 分）｜你的答案：${userDisp} ｜ 正確答案：${q.correctDisplay}`;
+                }
+            } else {
+                postBanner.classList.add('hidden');
+            }
+
+            const btnPrev = document.getElementById('btnPrev');
+            const btnNext = document.getElementById('btnNext');
+            btnPrev.disabled = currentIdx === 0;
+            btnPrev.classList.toggle('opacity-40', currentIdx === 0);
+
+            if (currentIdx === 9) {
+                btnNext.textContent = isSubmitted ? '已到最後一題' : '完成（準備交卷）';
+                btnNext.disabled = isSubmitted;
+                btnNext.classList.toggle('opacity-40', isSubmitted);
+            } else {
+                btnNext.textContent = '下一題 →';
+                btnNext.disabled = false;
+                btnNext.classList.remove('opacity-40');
+            }
+        }
+
+        function handleNumericInput(val) {
+            if (isSubmitted) return;
+            userAnswers[currentIdx] = val.trim();
+            updateAnsweredCount();
+            renderNavDots();
+        }
+
+        function goPrevQuestion() {
+            if (currentIdx > 0) {
+                currentIdx--;
+                renderCurrentQuestion();
+                renderNavDots();
+            }
+        }
+
+        function goNextQuestion() {
+            if (currentIdx < 9) {
+                currentIdx++;
+                renderCurrentQuestion();
+                renderNavDots();
+            } else if (!isSubmitted) {
+                openSubmitConfirm();
+            }
+        }
+
+        function openSubmitConfirm() {
+            let unanswered = 0;
+            for (let i = 0; i < 10; i++) {
+                if (!isQuestionAnswered(i)) unanswered++;
+            }
+            const confirmText = unanswered > 0
+                ? `你還有 ${unanswered} 題尚未作答，確定要現在交卷嗎？`
+                : `10 題都已經作答完成，確定要交卷看成績嗎？`;
+            document.getElementById('submitConfirmText').textContent = confirmText;
+            document.getElementById('submitConfirmBar').classList.remove('hidden');
+        }
+
+        function closeSubmitConfirm() {
+            document.getElementById('submitConfirmBar').classList.add('hidden');
+        }
+
+        function finalizeQuiz() {
+            isSubmitted = true;
+            document.getElementById('submitConfirmBar').classList.add('hidden');
+            document.getElementById('btnSubmitQuiz').classList.add('hidden');
+
+            let correctCount = 0;
+            const tbody = document.getElementById('scoreTableBody');
+            tbody.innerHTML = '';
+
+            for (let i = 0; i < 10; i++) {
+                const q = quizQuestions[i];
+                const correct = isQuestionCorrect(i);
+                if (correct) correctCount++;
+
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 cursor-pointer";
+                tr.onclick = () => {
+                    currentIdx = i;
+                    renderCurrentQuestion();
+                    renderNavDots();
+                    document.getElementById('questionMainCard').scrollIntoView({ behavior: 'smooth' });
+                };
+
+                tr.innerHTML = `
+                    <td class="py-2.5 px-3 text-center font-bold text-slate-700">第 ${i + 1} 題</td>
+                    <td class="py-2.5 px-3 text-left text-slate-600">${q.tag}</td>
+                    <td class="py-2.5 px-3 text-center font-bold ${correct ? 'text-emerald-700' : 'text-rose-600'}">${formatUserAnswer(i)}</td>
+                    <td class="py-2.5 px-3 text-center font-bold text-slate-800">${q.correctDisplay}</td>
+                    <td class="py-2.5 px-3 text-center font-bold">${correct ? '<span class="text-emerald-600">+10 分</span>' : '<span class="text-rose-600">0 分</span>'}</td>
+                `;
+                tbody.appendChild(tr);
+            }
+
+            const totalScore = correctCount * 10;
+            document.getElementById('totalScoreText').textContent = totalScore;
+            document.getElementById('scoreSummarySub').textContent = `答對 ${correctCount} 題 / 共 10 題（點擊下方列表可切換檢視各題作答結果）`;
+            document.getElementById('scoreSummaryCard').classList.remove('hidden');
+
+            renderNavDots();
+            renderCurrentQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================================
+        // 4. 手寫空白計算草稿紙
+        // =========================================================================
+        let canvas, ctx;
+        let drawing = false;
+        let strokeColor = '#1e293b';
+        let strokeWidth = 2.5;
+
+        function initPad() {
+            canvas = document.getElementById('scratchpadCanvas');
+            ctx = canvas.getContext('2d');
+            resizePad();
+            window.addEventListener('resize', resizePad);
+
+            canvas.addEventListener('mousedown', (e) => {
+                drawing = true;
+                const r = canvas.getBoundingClientRect();
+                ctx.beginPath();
+                ctx.moveTo(e.clientX - r.left, e.clientY - r.top);
+            });
+            canvas.addEventListener('mousemove', (e) => {
+                if (!drawing) return;
+                const r = canvas.getBoundingClientRect();
+                ctx.lineTo(e.clientX - r.left, e.clientY - r.top);
+                ctx.strokeStyle = strokeColor;
+                ctx.lineWidth = strokeWidth;
+                ctx.lineCap = 'round';
+                ctx.stroke();
+            });
+            canvas.addEventListener('mouseup', () => drawing = false);
+            canvas.addEventListener('mouseout', () => drawing = false);
+
+            canvas.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                drawing = true;
+                const t = e.touches[0];
+                const r = canvas.getBoundingClientRect();
+                ctx.beginPath();
+                ctx.moveTo(t.clientX - r.left, t.clientY - r.top);
+            }, { passive: false });
+            canvas.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                if (!drawing) return;
+                const t = e.touches[0];
+                const r = canvas.getBoundingClientRect();
+                ctx.lineTo(t.clientX - r.left, t.clientY - r.top);
+                ctx.strokeStyle = strokeColor;
+                ctx.lineWidth = strokeWidth;
+                ctx.lineCap = 'round';
+                ctx.stroke();
+            }, { passive: false });
+            canvas.addEventListener('touchend', () => drawing = false);
+        }
+
+        function resizePad() {
+            if (!canvas) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            if (rect.width > 0) {
+                canvas.width = rect.width - 24;
+                canvas.height = 380;
+                clearPad();
+            }
+        }
+
+        function setPen(color, width) {
+            strokeColor = color;
+            strokeWidth = width;
+        }
+
+        function setEraser() {
+            strokeColor = '#fffdf7';
+            strokeWidth = 20;
+        }
+
+        function clearPad() {
+            if (!ctx) return;
+            ctx.fillStyle = '#fffdf7';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        window.onload = function () {
+            initPad();
+            startQuiz();
+        };
+    </script>
+</body>
+</html>
