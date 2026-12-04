@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>國小六年級數學：複合扇形面積線上測驗</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* 全面禁止選取與複製文字 */
+        body, html, div, span, p, h1, h2, h3, table, th, td, label, button, svg, text {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+            -webkit-touch-callout: none !important;
+        }
+        /* 允許作答輸入框正常輸入 */
+        input {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+        #scratchpadCanvas {
+            touch-action: none;
+            cursor: crosshair;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col" oncontextmenu="return false;" oncopy="return false;" oncut="return false;" onselectstart="return false;" ondragstart="return false;">
+
+    <!-- 頂部導覽列 -->
+    <header class="bg-gradient-to-r from-slate-800 via-indigo-900 to-blue-900 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/15 p-2 rounded-xl backdrop-blur-sm">
+                    <svg class="w-7 h-7 text-amber-300" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c2.76 0 5.26-1.12 7.07-2.93L12 12V2z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-wide">國小六年級數學 • 複合扇形面積線上測驗</h1>
+                    <p class="text-xs text-indigo-200">共 10 題，每題 10 分，總分 100 分（圓周率以 3.14 計算，已啟用防複製保護）</p>
+                </div>
+            </div>
+
+            <button onclick="restartQuiz()" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-4 py-2 rounded-xl text-sm shadow-sm flex items-center gap-1.5 transition active:scale-95">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+                <span>重新測驗（隨機換題）</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 主要測驗區 -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- 左側題目區 (8 欄) -->
+        <div class="lg:col-span-8 flex flex-col gap-5">
+
+            <!-- 題號導覽與交卷列 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-col gap-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <span id="qNumberBadge" class="bg-indigo-700 text-white text-sm font-bold px-3.5 py-1 rounded-xl">
+                            第 1 / 10 題
+                        </span>
+                        <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-300">
+                            本題 10 分
+                        </span>
+                        <span id="qTypeTag" class="text-xs font-bold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-lg border border-slate-200">
+                            複合圖形塗色面積
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <span id="answeredProgress" class="text-xs font-bold text-slate-500">已作答：0 / 10 題</span>
+                        <button id="btnSubmitQuiz" onclick="openSubmitConfirm()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-1.5 rounded-xl text-sm shadow transition active:scale-95">
+                            交卷看成績
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 1~10 題快速切換按鈕 -->
+                <div id="questionNavDots" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5 pt-2 border-t border-slate-100">
+                    <!-- 動態生成 -->
+                </div>
+            </div>
+
+            <!-- 交卷確認橫幅 -->
+            <div id="submitConfirmBar" class="hidden bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+                <div class="text-sm font-bold text-amber-900" id="submitConfirmText">
+                    確定要交卷嗎？交卷後將立即計算總分。
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="closeSubmitConfirm()" class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-bold hover:bg-slate-50">
+                        繼續作答
+                    </button>
+                    <button onclick="finalizeQuiz()" class="px-4 py-1.5 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 shadow-sm">
+                        確定交卷
+                    </button>
+                </div>
+            </div>
+
+            <!-- 成績單總覽卡片 (交卷後顯示，無任何解析) -->
+            <div id="scoreSummaryCard" class="hidden bg-white rounded-2xl p-6 shadow-md border-2 border-indigo-700 flex flex-col gap-5">
+                <div class="bg-gradient-to-r from-indigo-700 to-blue-700 text-white rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <div class="text-xs uppercase tracking-wider text-indigo-200 font-bold">測驗成績單</div>
+                        <div class="text-3xl sm:text-4xl font-black mt-1 flex items-baseline gap-2">
+                            總分：<span id="totalScoreText" class="text-5xl text-amber-300">0</span> 分 <span class="text-base font-normal text-indigo-100">/ 滿分 100 分</span>
+                        </div>
+                        <p id="scoreSummarySub" class="text-sm text-indigo-100 mt-1">答對 0 題 / 共 10 題</p>
+                    </div>
+                    <button onclick="restartQuiz()" class="bg-white text-indigo-900 hover:bg-indigo-50 font-bold px-5 py-3 rounded-xl shadow transition">
+                        重新測驗（隨機換題）
+                    </button>
+                </div>
+
+                <!-- 10 題對錯結果列表 -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                                <th class="py-2.5 px-3 text-center">題號</th>
+                                <th class="py-2.5 px-3 text-left">圖形題型</th>
+                                <th class="py-2.5 px-3 text-center">你的答案</th>
+                                <th class="py-2.5 px-3 text-center">正確答案</th>
+                                <th class="py-2.5 px-3 text-center">得分</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scoreTableBody" class="divide-y divide-slate-100">
+                            <!-- 動態生成 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 題目作答主卡片 -->
+            <div id="questionMainCard" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 flex flex-col gap-6">
+                
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <!-- 左側動態幾何圖形 SVG -->
+                    <div class="md:col-span-6 bg-slate-50 border border-slate-200/90 rounded-2xl p-4 flex flex-col items-center justify-center min-h-[255px]">
+                        <div id="svgContainer" class="w-full max-w-[260px] flex items-center justify-center">
+                            <!-- 動態插入幾何 SVG -->
+                        </div>
+                    </div>
+
+                    <!-- 右側題目敘述與數值輸入區 -->
+                    <div class="md:col-span-6 flex flex-col justify-between gap-5">
+                        <div id="questionPrompt" class="text-lg sm:text-xl font-bold text-slate-800 leading-relaxed">
+                            <!-- 動態插入題目 -->
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                            <label for="numericAnswerInput" class="block text-sm font-bold text-slate-700 mb-2">請輸入塗色面積：</label>
+                            <div class="flex items-center gap-3">
+                                <div class="relative flex-grow max-w-[260px]">
+                                    <input type="number" step="any" id="numericAnswerInput" placeholder="輸入數字"
+                                        oninput="handleNumericInput(this.value)"
+                                        onkeydown="if(event.key==='Enter') goNextQuestion()"
+                                        class="w-full text-lg font-bold text-slate-800 bg-white border-2 border-slate-300 focus:border-indigo-600 focus:outline-none rounded-xl px-4 py-2.5 pr-24 transition">
+                                    <span id="unitText" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 font-bold text-sm">平方公分</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 交卷後的單題對錯標示（純對錯與正確答案，無任何解析） -->
+                        <div id="postSubmitResultBanner" class="hidden rounded-xl p-3.5 text-sm font-bold border">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 上一題 / 下一題導覽按鈕 -->
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <button id="btnPrev" onclick="goPrevQuestion()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+                        ← 上一題
+                    </button>
+                    <span class="text-xs text-slate-400">作答內容自動保存</span>
+                    <button id="btnNext" onclick="goNextQuestion()" class="px-5 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-sm shadow-sm transition">
+                        下一題 →
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 右側空白計算草稿紙 (4 欄) -->
+        <div class="lg:col-span-4 flex flex-col">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden flex flex-col">
+                <div class="bg-slate-100 px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+                    <span class="text-sm font-bold text-slate-800">✏️ 計算草稿紙</span>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="setPen('#1e293b', 2.5)" class="w-5 h-5 rounded-full bg-slate-800 border-2 border-white shadow ring-1 ring-slate-300" title="黑筆"></button>
+                        <button onclick="setPen('#0284c7', 2.5)" class="w-5 h-5 rounded-full bg-sky-600 border-2 border-white shadow" title="藍筆"></button>
+                        <button onclick="setPen('#e11d48', 2.5)" class="w-5 h-5 rounded-full bg-rose-600 border-2 border-white shadow" title="紅筆"></button>
+                        <button onclick="setEraser()" class="px-2 py-1 bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold rounded-lg transition">
+                            橡皮擦
+                        </button>
+                        <button onclick="clearPad()" class="px-2 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-lg transition">
+                            清除
+                        </button>
+                    </div>
+                </div>
+                <div class="p-3 bg-[#fffdf7]">
+                    <canvas id="scratchpadCanvas" class="w-full h-[380px] rounded-xl border border-slate-200 block"></canvas>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // =========================================================================
+        // 0. 全域防複製、防右鍵、防快捷鍵保護
+        // =========================================================================
+        document.addEventListener('keydown', function (e) {
+            if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a', 'u', 's', 'p'].includes(e.key.toLowerCase())) {
+                if (document.activeElement && document.activeElement.tagName === 'INPUT') {
+                    return;
+                }
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        // =========================================================================
+        // 1. 數學與隨機輔助工具
+        // =========================================================================
+        function cleanNum(n) {
+            return Math.round(n * 10000) / 10000;
+        }
+
+        function pick(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function polar(cx, cy, r, deg) {
+            const rad = (-deg * Math.PI) / 180;
+            return {
+                x: cx + r * Math.cos(rad),
+                y: cy + r * Math.sin(rad)
+            };
+        }
+
+        // =========================================================================
+        // 2. 動態幾何 SVG 繪製（嚴格還原附件考卷第 1~15 題經典複合扇形圖形）
+        // =========================================================================
+
+        // 圖 1 (對應考卷第 1 題)：大半圓扣除左右兩個相等小半圓
+        function svgFig1(smallD) {
+            const cx = 130, cy = 148, R = 96;
+            const r = R / 2;
+            const dPath = `
+                M ${cx - R} ${cy}
+                A ${R} ${R} 0 0 1 ${cx + R} ${cy}
+                A ${r} ${r} 0 0 0 ${cx} ${cy}
+                A ${r} ${r} 0 0 0 ${cx - R} ${cy}
+                Z
+            `;
+            return `
+            <svg viewBox="0 0 260 200" class="w-full h-auto">
+                <path d="${dPath}" fill="#cbd5e1" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+                <line x1="${cx - R}" y1="${cy}" x2="${cx + R}" y2="${cy}" stroke="#0f172a" stroke-width="1.8"/>
+                <circle cx="${cx - r}" cy="${cy}" r="3" fill="#0f172a"/>
+                <circle cx="${cx + r}" cy="${cy}" r="3" fill="#0f172a"/>
+                <text x="${cx - r}" y="${cy + 20}" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">${smallD}m</text>
+                <text x="${cx + r}" y="${cy + 20}" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">${smallD}m</text>
+            </svg>`;
+        }
+
+        // 圖 2 (對應考卷第 2 題)：同心 1/4 圓扇形環（外半徑 R，內半徑 r）
+        function svgFig2(outerR, innerR) {
+            const cx = 56, cy = 166;
+            const R = 122;
+            const r = Math.max(46, Math.round(R * (innerR / outerR)));
+            const ringPath = `
+                M ${cx + r} ${cy}
+                L ${cx + R} ${cy}
+                A ${R} ${R} 0 0 0 ${cx} ${cy - R}
+                L ${cx} ${cy - r}
+                A ${r} ${r} 0 0 1 ${cx + r} ${cy}
+                Z
+            `;
+            return `
+            <svg viewBox="0 0 240 210" class="w-full h-auto">
+                <line x1="${cx}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,2"/>
+                <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - r}" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,2"/>
+                <path d="${ringPath}" fill="#cbd5e1" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+                <polyline points="${cx + 14},${cy} ${cx + 14},${cy - 14} ${cx},${cy - 14}" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+                <circle cx="${cx}" cy="${cy}" r="3" fill="#0f172a"/>
+                <text x="${cx + r / 2}" y="${cy + 18}" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">${innerR}m</text>
+                <text x="${cx + (r + R) / 2}" y="${cy + 18}" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">${outerR - innerR}m</text>
+            </svg>`;
+        }
+
+        // 圖 3 (對應考卷第 3-(2) 題)：正三角形內挖去三個頂點 60° 扇形（求三扇形塗色總面積）
+        function svgFig3(side) {
+            const cx = 120, cy = 122;
+            const s = 148;
+            const h = s * Math.sqrt(3) / 2;
+            const top = { x: cx, y: cy - h * 0.62 };
+            const left = { x: cx - s / 2, y: top.y + h };
+            const right = { x: cx + s / 2, y: top.y + h };
+            const r = s / 2;
+
+            const mLeft = { x: (top.x + left.x) / 2, y: (top.y + left.y) / 2 };
+            const mRight = { x: (top.x + right.x) / 2, y: (top.y + right.y) / 2 };
+            const mBottom = { x: cx, y: left.y };
+
+            const sTop = `M ${top.x} ${top.y} L ${mLeft.x} ${mLeft.y} A ${r} ${r} 0 0 0 ${mRight.x} ${mRight.y} Z`;
+            const sLeft = `M ${left.x} ${left.y} L ${mBottom.x} ${mBottom.y} A ${r} ${r} 0 0 0 ${mLeft.x} ${mLeft.y} Z`;
+            const sRight = `M ${right.x} ${right.y} L ${mRight.x} ${mRight.y} A ${r} ${r} 0 0 0 ${mBottom.x} ${mBottom.y} Z`;
+
+            return `
+            <svg viewBox="0 0 240 215" class="w-full h-auto">
+                <polygon points="${top.x},${top.y} ${left.x},${left.y} ${right.x},${right.y}" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+                <path d="${sTop}" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="${sLeft}" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="${sRight}" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
+                <circle cx="${top.x}" cy="${top.y}" r="3" fill="#0f172a"/>
+                <circle cx="${left.x}" cy="${left.y}" r="3" fill="#0f172a"/>
+                <circle cx="${right.x}" cy="${right.y}" r="3" fill="#0f172a"/>
+                <text x="${mLeft.x - 22}" y="${mLeft.y}" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">${side}m</text>
+                <text x="${mRight.x + 22}" y="${mRight.y}" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">${side}m</text>
+                <text x="${cx}" y="${left.y + 20}" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">${side}m</text>
+            </svg>`;
+        }
+
+        // 圖 4 (對應考卷第 4-(1) 題)：正方形內風車四瓣扇形（大圓半徑 R = side/2）
+        function svgFig4(side) {
+            const x0 = 50, y0 = 32, s = 140;
+            const cx = x0 + s / 2, cy = y0 + s / 2;
+            const R = s / 2;
+            const r = R / 2;
+
+            // 每個象限：1/4 大圓扣去一個小半圓（割補後等於大圓的一半）
+            const q1 = `M ${cx} ${y0} A ${R} ${R} 0 0 1 ${x0 + s} ${cy} A ${r} ${r} 0 0 0 ${cx} ${cy} Z`;
+            const q2 = `M ${x0} ${cy} A ${R} ${R} 0 0 1 ${cx} ${y0} A ${r} ${r} 0 0 0 ${cx} ${cy} Z`;
+            const q3 = `M ${cx} ${y0 + s} A ${R} ${R} 0 0 1 ${x0} ${cy} A ${r} ${r} 0 0 0 ${cx} ${cy} Z`;
+            const q4 = `M ${x0 + s} ${cy} A ${R} ${R} 0 0 1 ${cx} ${y0 + s} A ${r} ${r} 0 0 0 ${cx} ${cy} Z`;
+
+            return `
+            <svg viewBox="0 0 240 215" class="w-full h-auto">
+                <rect x="${x0}" y="${y0}" width="${s}" height="${s}" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+                <circle cx="${cx}" cy="${cy}" r="${R}" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+                <path d="${q1}" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.6"/>
+                <path d="${q2}" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.6"/>
+                <path d="${q3}" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.6"/>
+                <path d="${q4}" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="${x0}" y1="${cy}" x2="${x0 + s}" y2="${cy}" stroke="#0f172a" stroke-width="1.4"/>
+                <line x1="${cx}" y1="${y0}" x2="${cx}" y2="${y0 + s}" stroke="#0f172a" stroke-width="1.4"/>
+                <circle cx="${cx}" cy="${cy}" r="2.8" fill="#0f172a"/>
+                <text x="${cx + R / 2}" y="${y0 - 8}" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">${side / 2}cm</text>
+                <text x="${x0 + s + 18}" y="${cy + 4}" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">${side}cm</text>
+                <text x="${cx}" y="${y0 + s + 18}" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">${side}cm</text>
+            </svg>`;
+        }
+
+        // 圖 5 (對應考卷第 4-(2) 題)：正方形內對角線與 1/4 圓交錯兩塊塗色區域
+        function svgFig5(side) {
+            const x0 = 50, y0 = 32, s = 140;
+            const x1 = x0 + s, y1 = y0 + s;
+            // 以左上角 (x0, y0) 為圓心畫 1/4 圓弧：從左下 (x0, y1) 到右上 (x1, y0)
+            // 另一條弦從左下 (x0, y1) 到右上 (x1, y0)
+            // 再加一條對角線從左上 (x0, y0) 到右下 (x1, y1)
+            const ix = x0 + s * Math.SQRT1_2;
+            const iy = y0 + s * Math.SQRT1_2;
+
+            // 左下弓形交集塊
+            const shadedPath = `
+                M ${x0} ${y1}
+                L ${(x0 + x1) / 2} ${(y0 + y1) / 2}
+                L ${ix} ${iy}
+                A ${s} ${s} 0 0 1 ${x0} ${y1}
+                Z
+            `;
+
+            return `
+            <svg viewBox="0 0 240 215" class="w-full h-auto">
+                <rect x="${x0}" y="${y0}" width="${s}" height="${s}" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+                <path d="M ${x0} ${y1} A ${s} ${s} 0 0 0 ${x1} ${y0}" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+                <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y0}" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#0f172a" stroke-width="1.6"/>
+                <path d="${shadedPath}" fill="#94a3b8" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
+                <circle cx="${x0}" cy="${y0}" r="3.2" fill="#0f172a"/>
+                <text x="${x1 + 18}" y="${y0 + s / 2 + 4}" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">${side}cm</text>
+                <text x="${x0 + s / 2}" y="${y1 + 18}" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">${side}cm</text>
+            </svg>`;
+        }
+
+        // 圖 6 (對應考卷第 6 題)：半圓內含等腰直角三角形與右側葉片割補（塗色 = 1/4圓 - 三角形）
+        function svgFig6(rVal) {
+            const cx = 110, cy = 148, r = 74;
+            const left = { x: cx - r, y: cy };
+            const right = { x: cx + r, y: cy };
+            const top = { x: cx, y: cy - r };
+            // 右側外伸 45° 扇形端點（以 left 為圓心、半徑 2r 的 45° 扇形）
+            const outerTip = {
+                x: left.x + 2 * r * Math.SQRT1_2,
+                y: left.y - 2 * r * Math.SQRT1_2
+            };
+
+            const leftMoon = `
+                M ${left.x} ${left.y}
+                A ${r} ${r} 0 0 1 ${top.x} ${top.y}
+                Z
+            `;
+            const rightHorn = `
+                M ${top.x} ${top.y}
+                L ${outerTip.x} ${outerTip.y}
+                A ${2 * r} ${2 * r} 0 0 1 ${right.x} ${right.y}
+                A ${r} ${r} 0 0 0 ${top.x} ${top.y}
+                Z
+            `;
+
+            return `
+            <svg viewBox="0 0 240 195" class="w-full h-auto">
+                <path d="M ${left.x} ${left.y} A ${r} ${r} 0 0 1 ${right.x} ${right.y} Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+                <path d="${leftMoon}" fill="#94a3b8" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="${rightHorn}" fill="#94a3b8" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
+                <line x1="${cx}" y1="${cy}" x2="${top.x}" y2="${top.y}" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="${top.x}" y1="${top.y}" x2="${right.x}" y2="${right.y}" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <polyline points="${cx - 10},${cy} ${cx - 10},${cy - 10} ${cx},${cy - 10}" fill="none" stroke="#0f172a" stroke-width="1.3"/>
+                <circle cx="${left.x}" cy="${left.y}" r="3" fill="#0f172a"/>
+                <circle cx="${cx}" cy="${cy}" r="3" fill="#0f172a"/>
+                <text x="${cx - 18}" y="${cy - r / 2 + 4}" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">${rVal}cm</text>
+                <text x="${cx - r / 2}" y="${cy + 18}" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">${rVal}cm</text>
+                <text x="${cx + r / 2}" y="${cy + 18}" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">${rVal}cm</text>
+            </svg>`;
+        }
+
+        // 圖 7 (對應考卷第 8 題)：長方形內大半圓扣除底部三個相等小半圓
+        function svgFig7(L, W) {
+            const x0 = 30, y0 = 42, w = 180, h = 90;
+            const x1 = x0 + w, y1 = y0 + h;
+            const cx = x0 + w / 2;
+            const R = w / 2;
+            const r = w / 6;
+
+            const dPath = `
+                M ${x0} ${y1}
+                A ${R} ${R} 0 0 1 ${x1} ${y1}
+                A ${r} ${r} 0 0 0 ${x1 - 2 * r} ${y1}
+                A ${r} ${r} 0 0 0 ${x0 + 2 * r} ${y1}
+                A ${r} ${r} 0 0 0 ${x0} ${y1}
+                Z
+            `;
+
+            return `
+            <svg viewBox="0 0 250 175" class="w-full h-auto">
+                <rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+                <path d="${dPath}" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
+                <circle cx="${x0 + r}" cy="${y1}" r="2.8" fill="#0f172a"/>
+                <circle cx="${cx}" cy="${y1}" r="2.8" fill="#0f172a"/>
+                <circle cx="${x1 - r}" cy="${y1}" r="2.8" fill="#0f172a"/>
+                <text x="${cx}" y="${y0 - 10}" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">${L}cm</text>
+                <text x="${x1 + 20}" y="${y0 + h / 2 + 4}" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">${W}cm</text>
+            </svg>`;
+        }
+
+        // 圖 8 (對應考卷第 9 題)：半圓內有一個相切的白色完整小圓（直徑 = 大半圓半徑 R）
+        function svgFig8(RVal) {
+            const cx = 120, cy = 148, R = 86;
+            const r = R / 2;
+            return `
+            <svg viewBox="0 0 240 190" class="w-full h-auto">
+                <path d="M ${cx - R} ${cy} A ${R} ${R} 0 0 1 ${cx + R} ${cy} Z" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.8"/>
+                <circle cx="${cx}" cy="${cy - r}" r="${r}" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+                <circle cx="${cx}" cy="${cy - r}" r="2.8" fill="#0f172a"/>
+                <circle cx="${cx}" cy="${cy}" r="3" fill="#0f172a"/>
+                <text x="${cx - r}" y="${cy + 19}" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">${RVal}cm</text>
+            </svg>`;
+        }
+
+        // 圖 9 (對應考卷第 12 題)：半圓中空白扇形為 135°（或 120°），求右側塗色扇形面積
+        function svgFig9(blankDeg, dVal) {
+            const cx = 120, cy = 145, r = 84;
+            const shadedDeg = 180 - blankDeg;
+            const pSplit = polar(cx, cy, r, shadedDeg);
+            const pRight = { x: cx + r, y: cy };
+            const pLeft = { x: cx - r, y: cy };
+
+            const shadedSector = `
+                M ${cx} ${cy}
+                L ${pRight.x} ${pRight.y}
+                A ${r} ${r} 0 0 0 ${pSplit.x} ${pSplit.y}
+                Z
+            `;
+
+            const aR = 18;
+            const aLeft = { x: cx - aR, y: cy };
+            const aSplit = polar(cx, cy, aR, shadedDeg);
+
+            return `
+            <svg viewBox="0 0 240 190" class="w-full h-auto">
+                <path d="M ${pLeft.x} ${pLeft.y} A ${r} ${r} 0 0 1 ${pRight.x} ${pRight.y} Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+                <path d="${shadedSector}" fill="#94a3b8" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M ${aLeft.x} ${aLeft.y} A ${aR} ${aR} 0 0 1 ${aSplit.x} ${aSplit.y}" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+                <circle cx="${cx}" cy="${cy}" r="3" fill="#0f172a"/>
+                <text x="${cx - 24}" y="${cy - 22}" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">${blankDeg}°</text>
+                <text x="${cx}" y="${cy + 20}" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">${dVal}m</text>
+            </svg>`;
+        }
+
+        // 圖 10 (對應考卷第 13 & 15 題)：1/4 圓扇形挖去右側白色半圓，或正方形四葉草花瓣
+        function svgFig10Moon(RVal) {
+            const cx = 166, cy = 162, R = 118;
+            const r = R / 2;
+            const moonPath = `
+                M ${cx - R} ${cy}
+                A ${R} ${R} 0 0 1 ${cx} ${cy - R}
+                A ${r} ${r} 0 0 0 ${cx} ${cy}
+                Z
+            `;
+            return `
+            <svg viewBox="0 0 230 205" class="w-full h-auto">
+                <line x1="${cx}" y1="${cy - R}" x2="${cx}" y2="${cy}" stroke="#0f172a" stroke-width="1.8"/>
+                <path d="${moonPath}" fill="#94a3b8" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
+                <polyline points="${cx - 12},${cy} ${cx - 12},${cy - 12} ${cx},${cy - 12}" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+                <circle cx="${cx}" cy="${cy}" r="3" fill="#0f172a"/>
+                <circle cx="${cx}" cy="${cy - r}" r="3" fill="#0f172a"/>
+                <text x="${cx - R / 2}" y="${cy + 19}" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">${RVal}cm</text>
+                <text x="${cx + 22}" y="${cy - r + 4}" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">${RVal}cm</text>
+            </svg>`;
+        }
+
+        // =========================================================================
+        // 3. 10 題隨機出題引擎（每題 10 分，總分 100 分，數字全隨機且乾淨可算）
+        // =========================================================================
+        function build10Questions() {
+            const questions = [];
+
+            // --- 第 1 題：【圖1】大半圓扣除左右兩個相等小半圓 ---
+            {
+                const smallD = pick([8, 10, 12, 14, 16, 20]); // 小半圓直徑 = 大半圓半徑 R
+                const R = smallD;
+                const r = smallD / 2;
+                // 塗色面積 = 大半圓(R^2 * 3.14 / 2) - 兩個小半圓(r^2 * 3.14)
+                const ans = cleanNum(R * R * 3.14 * 0.5 - r * r * 3.14);
+                questions.push({
+                    id: 1,
+                    tag: '半圓複合圖形 • 面積計算',
+                    prompt: `如下圖，塗色部分的<strong>面積</strong>大約是多少平方公尺？`,
+                    svg: svgFig1(smallD),
+                    answer: ans,
+                    unit: '平方公尺',
+                    correctDisplay: `${ans} 平方公尺`
+                });
+            }
+
+            // --- 第 2 題：【圖2】同心 1/4 圓扇形環 ---
+            {
+                const configs = [
+                    { outerR: 12, innerR: 8 },
+                    { outerR: 10, innerR: 6 },
+                    { outerR: 16, innerR: 12 },
+                    { outerR: 14, innerR: 10 },
+                    { outerR: 20, innerR: 12 },
+                    { outerR: 18, innerR: 6 }
+                ];
+                const cfg = pick(configs);
+                const ans = cleanNum((cfg.outerR * cfg.outerR - cfg.innerR * cfg.innerR) * 3.14 * 0.25);
+                questions.push({
+                    id: 2,
+                    tag: '1/4圓扇形環 • 面積計算',
+                    prompt: `如下圖，塗色部分的<strong>面積</strong>大約是多少平方公尺？`,
+                    svg: svgFig2(cfg.outerR, cfg.innerR),
+                    answer: ans,
+                    unit: '平方公尺',
+                    correctDisplay: `${ans} 平方公尺`
+                });
+            }
+
+            // --- 第 3 題：【圖3】正三角形內三個 60° 扇形總面積 ---
+            {
+                const side = pick([8, 12, 16, 20, 24, 28]);
+                const r = side / 2;
+                // 三個 60° 扇形合起來剛好是 180°（半圓）
+                const ans = cleanNum(r * r * 3.14 * 0.5);
+                questions.push({
+                    id: 3,
+                    tag: '正三角形內扇形 • 面積計算',
+                    prompt: `如下圖，正三角形的三個頂點各為圓心畫出相等扇形，塗色部分的<strong>面積</strong>大約是多少平方公尺？`,
+                    svg: svgFig3(side),
+                    answer: ans,
+                    unit: '平方公尺',
+                    correctDisplay: `${ans} 平方公尺`
+                });
+            }
+
+            // --- 第 4 題：【圖4】正方形內風車四瓣扇形（割補為大圓的一半） ---
+            {
+                const side = pick([12, 16, 20, 24, 28]);
+                const R = side / 2;
+                const ans = cleanNum(R * R * 3.14 * 0.5);
+                questions.push({
+                    id: 4,
+                    tag: '風車圓弧割補 • 面積計算',
+                    prompt: `如下圖，正方形內畫出大圓與四個對稱半圓弧，塗色部分的<strong>面積</strong>大約是多少平方公分？`,
+                    svg: svgFig4(side),
+                    answer: ans,
+                    unit: '平方公分',
+                    correctDisplay: `${ans} 平方公分`
+                });
+            }
+
+            // --- 第 5 題：【圖5】正方形內對角線與 1/4 圓交錯單塊塗色面積 ---
+            {
+                const side = pick([10, 20, 30]);
+                // 塗色面積 = (1/4圓的1/2，即1/8圓) - (正方形的1/4等腰直角三角形)
+                // = side^2 * 3.14 / 8 - side^2 / 4 = side^2 * (0.3925 - 0.25) = side^2 * 0.1425
+                const ans = cleanNum(side * side * 0.1425);
+                questions.push({
+                    id: 5,
+                    tag: '正方形與扇形交集 • 面積計算',
+                    prompt: `如下圖，邊長 ${side} 公分的正方形內畫有對角線與以左上角為圓心的 <span class="font-black">1/4</span> 圓弧，塗色部分的<strong>面積</strong>大約是多少平方公分？`,
+                    svg: svgFig5(side),
+                    answer: ans,
+                    unit: '平方公分',
+                    correctDisplay: `${ans} 平方公分`
+                });
+            }
+
+            // --- 第 6 題：【圖6】半圓與 45° 外伸扇形割補（1/4圓 − 等腰直角三角形） ---
+            {
+                const rVal = pick([4, 6, 8, 10, 12]);
+                // 割補後剛好等於 (半徑 rVal 的 1/4 圓) - (底 rVal、高 rVal 的直角三角形)
+                // = rVal^2 * 3.14 / 4 - rVal^2 / 2 = rVal^2 * 0.285
+                const ans = cleanNum(rVal * rVal * 0.285);
+                questions.push({
+                    id: 6,
+                    tag: '圓弧與三角形割補 • 面積計算',
+                    prompt: `如下圖，塗色部分的<strong>面積</strong>大約是多少平方公分？`,
+                    svg: svgFig6(rVal),
+                    answer: ans,
+                    unit: '平方公分',
+                    correctDisplay: `${ans} 平方公分`
+                });
+            }
+
+            // --- 第 7 題：【圖7】長方形內大半圓扣除底部三個相等小半圓 ---
+            {
+                const smallD = pick([10, 20, 30]); // 每個小半圓直徑
+                const L = smallD * 3;
+                const W = L / 2;
+                const bigR = W;
+                const smallR = smallD / 2;
+                // 塗色面積 = 大半圓(bigR^2 * 3.14 / 2) - 3個小半圓(3 * smallR^2 * 3.14 / 2)
+                const ans = cleanNum((bigR * bigR - 3 * smallR * smallR) * 3.14 * 0.5);
+                questions.push({
+                    id: 7,
+                    tag: '多半圓扣除 • 面積計算',
+                    prompt: `如下圖，長方形內有一個大半圓與三個相等的小半圓，塗色部分的<strong>面積</strong>大約是多少平方公分？`,
+                    svg: svgFig7(L, W),
+                    answer: ans,
+                    unit: '平方公分',
+                    correctDisplay: `${ans} 平方公分`
+                });
+            }
+
+            // --- 第 8 題：【圖8】半圓內挖去相切完整小圓 ---
+            {
+                const RVal = pick([8, 10, 12, 16, 20]); // 大半圓半徑 = 小圓直徑
+                const rVal = RVal / 2;
+                // 塗色面積 = 大半圓(R^2 * 3.14 / 2) - 完整小圓(r^2 * 3.14)
+                const ans = cleanNum(RVal * RVal * 3.14 * 0.5 - rVal * rVal * 3.14);
+                questions.push({
+                    id: 8,
+                    tag: '半圓內切圓 • 面積計算',
+                    prompt: `如下圖，半圓內有一個相切的白色完整圓形，塗色部分的<strong>面積</strong>大約是多少平方公分？`,
+                    svg: svgFig8(RVal),
+                    answer: ans,
+                    unit: '平方公分',
+                    correctDisplay: `${ans} 平方公分`
+                });
+            }
+
+            // --- 第 9 題：【圖9】半圓中已知空白扇形角度，求另一側塗色扇形面積 ---
+            {
+                const configs = [
+                    { blankDeg: 135, dVal: 16 }, // 剩 45° = 1/8圓, r=8 -> 64 * 3.14 / 8 = 25.12
+                    { blankDeg: 135, dVal: 20 }, // 剩 45° = 1/8圓, r=10 -> 100 * 3.14 / 8 = 39.25
+                    { blankDeg: 120, dVal: 12 }, // 剩 60° = 1/6圓, r=6 -> 36 * 3.14 / 6 = 18.84
+                    { blankDeg: 120, dVal: 24 }, // 剩 60° = 1/6圓, r=12 -> 144 * 3.14 / 6 = 75.36
+                    { blankDeg: 108, dVal: 10 }, // 剩 72° = 1/5圓, r=5 -> 25 * 3.14 / 5 = 15.7
+                    { blankDeg: 108, dVal: 20 }  // 剩 72° = 1/5圓, r=10 -> 100 * 3.14 / 5 = 62.8
+                ];
+                const cfg = pick(configs);
+                const r = cfg.dVal / 2;
+                const shadedDeg = 180 - cfg.blankDeg;
+                const ans = cleanNum((r * r * shadedDeg / 360) * 3.14);
+                questions.push({
+                    id: 9,
+                    tag: '平角補角扇形 • 面積計算',
+                    prompt: `如下圖，直徑為 ${cfg.dVal} 公尺的半圓中，白色扇形的圓心角是 ${cfg.blankDeg}°，塗色部分的<strong>面積</strong>大約是多少平方公尺？`,
+                    svg: svgFig9(cfg.blankDeg, cfg.dVal),
+                    answer: ans,
+                    unit: '平方公尺',
+                    correctDisplay: `${ans} 平方公尺`
+                });
+            }
+
+            // --- 第 10 題：【圖10】1/4 圓扇形挖去右側白色半圓 ---
+            {
+                const RVal = pick([8, 12, 16, 20, 24]);
+                const rVal = RVal / 2;
+                // 塗色面積 = 1/4大圓(R^2 * 3.14 / 4) - 白色小半圓(r^2 * 3.14 / 2)
+                const ans = cleanNum(RVal * RVal * 3.14 * 0.25 - rVal * rVal * 3.14 * 0.5);
+                questions.push({
+                    id: 10,
+                    tag: '1/4圓扣除半圓 • 面積計算',
+                    prompt: `如下圖，半徑為 ${RVal} 公分的 1/4 圓內挖去一個直徑 ${RVal} 公分的白色半圓，塗色部分的<strong>面積</strong>大約是多少平方公分？`,
+                    svg: svgFig10Moon(RVal),
+                    answer: ans,
+                    unit: '平方公分',
+                    correctDisplay: `${ans} 平方公分`
+                });
+            }
+
+            return questions;
+        }
+
+        // =========================================================================
+        // 4. 測驗狀態與介面控制（10 題共 100 分，無解析）
+        // =========================================================================
+        let quizQuestions = [];
+        let userAnswers = Array(10).fill(null);
+        let currentIdx = 0;
+        let isSubmitted = false;
+
+        function startQuiz() {
+            quizQuestions = build10Questions();
+            userAnswers = Array(10).fill(null);
+            currentIdx = 0;
+            isSubmitted = false;
+
+            document.getElementById('scoreSummaryCard').classList.add('hidden');
+            document.getElementById('submitConfirmBar').classList.add('hidden');
+            document.getElementById('btnSubmitQuiz').classList.remove('hidden');
+
+            renderNavDots();
+            updateAnsweredCount();
+            renderCurrentQuestion();
+        }
+
+        function restartQuiz() {
+            clearPad();
+            startQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function isQuestionAnswered(idx) {
+            const val = userAnswers[idx];
+            return val !== null && String(val).trim() !== '';
+        }
+
+        function isQuestionCorrect(idx) {
+            const q = quizQuestions[idx];
+            const val = userAnswers[idx];
+            const parsed = parseFloat(val);
+            return !isNaN(parsed) && Math.abs(parsed - q.answer) < 0.015;
+        }
+
+        function formatUserAnswer(idx) {
+            const q = quizQuestions[idx];
+            const val = userAnswers[idx];
+            if (!isQuestionAnswered(idx)) return '未作答';
+            return `${val} ${q.unit}`;
+        }
+
+        function updateAnsweredCount() {
+            let count = 0;
+            for (let i = 0; i < 10; i++) {
+                if (isQuestionAnswered(i)) count++;
+            }
+            document.getElementById('answeredProgress').textContent = `已作答：${count} / 10 題`;
+        }
+
+        function renderNavDots() {
+            const container = document.getElementById('questionNavDots');
+            container.innerHTML = '';
+
+            for (let i = 0; i < 10; i++) {
+                const btn = document.createElement('button');
+                btn.textContent = `第${i + 1}題`;
+                let cls = "py-1.5 rounded-lg text-xs font-bold border transition ";
+
+                if (isSubmitted) {
+                    const correct = isQuestionCorrect(i);
+                    if (correct) {
+                        cls += (i === currentIdx)
+                            ? "bg-emerald-600 text-white border-emerald-700 ring-2 ring-emerald-300"
+                            : "bg-emerald-100 text-emerald-800 border-emerald-300";
+                    } else {
+                        cls += (i === currentIdx)
+                            ? "bg-rose-600 text-white border-rose-700 ring-2 ring-rose-300"
+                            : "bg-rose-100 text-rose-800 border-rose-300";
+                    }
+                } else {
+                    if (i === currentIdx) {
+                        cls += "bg-indigo-700 text-white border-indigo-800 shadow-sm";
+                    } else if (isQuestionAnswered(i)) {
+                        cls += "bg-indigo-50 text-indigo-800 border-indigo-300";
+                    } else {
+                        cls += "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100";
+                    }
+                }
+
+                btn.className = cls;
+                btn.onclick = () => {
+                    currentIdx = i;
+                    renderCurrentQuestion();
+                    renderNavDots();
+                };
+                container.appendChild(btn);
+            }
+        }
+
+        function renderCurrentQuestion() {
+            const q = quizQuestions[currentIdx];
+            document.getElementById('qNumberBadge').textContent = `第 ${currentIdx + 1} / 10 題`;
+            document.getElementById('qTypeTag').textContent = q.tag;
+            document.getElementById('questionPrompt').innerHTML = q.prompt;
+            document.getElementById('svgContainer').innerHTML = q.svg;
+            document.getElementById('unitText').textContent = q.unit;
+
+            const inputEl = document.getElementById('numericAnswerInput');
+            inputEl.value = userAnswers[currentIdx] !== null ? userAnswers[currentIdx] : '';
+            inputEl.disabled = isSubmitted;
+
+            const postBanner = document.getElementById('postSubmitResultBanner');
+            if (isSubmitted) {
+                postBanner.classList.remove('hidden');
+                const correct = isQuestionCorrect(currentIdx);
+                const userDisp = formatUserAnswer(currentIdx);
+
+                if (correct) {
+                    postBanner.className = "rounded-xl p-3.5 text-sm font-bold border bg-emerald-50 border-emerald-300 text-emerald-800";
+                    postBanner.innerHTML = `⭕ 答對（+10 分）｜正確答案：${q.correctDisplay}`;
+                } else {
+                    postBanner.className = "rounded-xl p-3.5 text-sm font-bold border bg-rose-50 border-rose-300 text-rose-800";
+                    postBanner.innerHTML = `❌ 答錯（0 分）｜你的答案：${userDisp} ｜ 正確答案：${q.correctDisplay}`;
+                }
+            } else {
+                postBanner.classList.add('hidden');
+            }
+
+            const btnPrev = document.getElementById('btnPrev');
+            const btnNext = document.getElementById('btnNext');
+            btnPrev.disabled = currentIdx === 0;
+            btnPrev.classList.toggle('opacity-40', currentIdx === 0);
+
+            if (currentIdx === 9) {
+                btnNext.textContent = isSubmitted ? '已到最後一題' : '完成（準備交卷）';
+                btnNext.disabled = isSubmitted;
+                btnNext.classList.toggle('opacity-40', isSubmitted);
+            } else {
+                btnNext.textContent = '下一題 →';
+                btnNext.disabled = false;
+                btnNext.classList.remove('opacity-40');
+            }
+        }
+
+        function handleNumericInput(val) {
+            if (isSubmitted) return;
+            userAnswers[currentIdx] = val.trim();
+            updateAnsweredCount();
+            renderNavDots();
+        }
+
+        function goPrevQuestion() {
+            if (currentIdx > 0) {
+                currentIdx--;
+                renderCurrentQuestion();
+                renderNavDots();
+            }
+        }
+
+        function goNextQuestion() {
+            if (currentIdx < 9) {
+                currentIdx++;
+                renderCurrentQuestion();
+                renderNavDots();
+            } else if (!isSubmitted) {
+                openSubmitConfirm();
+            }
+        }
+
+        function openSubmitConfirm() {
+            let unanswered = 0;
+            for (let i = 0; i < 10; i++) {
+                if (!isQuestionAnswered(i)) unanswered++;
+            }
+            const confirmText = unanswered > 0
+                ? `你還有 ${unanswered} 題尚未作答，確定要現在交卷嗎？`
+                : `10 題都已經作答完成，確定要交卷看成績嗎？`;
+            document.getElementById('submitConfirmText').textContent = confirmText;
+            document.getElementById('submitConfirmBar').classList.remove('hidden');
+        }
+
+        function closeSubmitConfirm() {
+            document.getElementById('submitConfirmBar').classList.add('hidden');
+        }
+
+        function finalizeQuiz() {
+            isSubmitted = true;
+            document.getElementById('submitConfirmBar').classList.add('hidden');
+            document.getElementById('btnSubmitQuiz').classList.add('hidden');
+
+            let correctCount = 0;
+            const tbody = document.getElementById('scoreTableBody');
+            tbody.innerHTML = '';
+
+            for (let i = 0; i < 10; i++) {
+                const q = quizQuestions[i];
+                const correct = isQuestionCorrect(i);
+                if (correct) correctCount++;
+
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 cursor-pointer";
+                tr.onclick = () => {
+                    currentIdx = i;
+                    renderCurrentQuestion();
+                    renderNavDots();
+                    document.getElementById('questionMainCard').scrollIntoView({ behavior: 'smooth' });
+                };
+
+                tr.innerHTML = `
+                    <td class="py-2.5 px-3 text-center font-bold text-slate-700">第 ${i + 1} 題</td>
+                    <td class="py-2.5 px-3 text-left text-slate-600">${q.tag}</td>
+                    <td class="py-2.5 px-3 text-center font-bold ${correct ? 'text-emerald-700' : 'text-rose-600'}">${formatUserAnswer(i)}</td>
+                    <td class="py-2.5 px-3 text-center font-bold text-slate-800">${q.correctDisplay}</td>
+                    <td class="py-2.5 px-3 text-center font-bold">${correct ? '<span class="text-emerald-600">+10 分</span>' : '<span class="text-rose-600">0 分</span>'}</td>
+                `;
+                tbody.appendChild(tr);
+            }
+
+            const totalScore = correctCount * 10;
+            document.getElementById('totalScoreText').textContent = totalScore;
+            document.getElementById('scoreSummarySub').textContent = `答對 ${correctCount} 題 / 共 10 題（點擊下方列表可切換檢視各題作答結果）`;
+            document.getElementById('scoreSummaryCard').classList.remove('hidden');
+
+            renderNavDots();
+            renderCurrentQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================================
+        // 5. 手寫空白計算草稿紙
+        // =========================================================================
+        let canvas, ctx;
+        let drawing = false;
+        let strokeColor = '#1e293b';
+        let strokeWidth = 2.5;
+
+        function initPad() {
+            canvas = document.getElementById('scratchpadCanvas');
+            ctx = canvas.getContext('2d');
+            resizePad();
+            window.addEventListener('resize', resizePad);
+
+            canvas.addEventListener('mousedown', (e) => {
+                drawing = true;
+                const r = canvas.getBoundingClientRect();
+                ctx.beginPath();
+                ctx.moveTo(e.clientX - r.left, e.clientY - r.top);
+            });
+            canvas.addEventListener('mousemove', (e) => {
+                if (!drawing) return;
+                const r = canvas.getBoundingClientRect();
+                ctx.lineTo(e.clientX - r.left, e.clientY - r.top);
+                ctx.strokeStyle = strokeColor;
+                ctx.lineWidth = strokeWidth;
+                ctx.lineCap = 'round';
+                ctx.stroke();
+            });
+            canvas.addEventListener('mouseup', () => drawing = false);
+            canvas.addEventListener('mouseout', () => drawing = false);
+
+            canvas.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                drawing = true;
+                const t = e.touches[0];
+                const r = canvas.getBoundingClientRect();
+                ctx.beginPath();
+                ctx.moveTo(t.clientX - r.left, t.clientY - r.top);
+            }, { passive: false });
+            canvas.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                if (!drawing) return;
+                const t = e.touches[0];
+                const r = canvas.getBoundingClientRect();
+                ctx.lineTo(t.clientX - r.left, t.clientY - r.top);
+                ctx.strokeStyle = strokeColor;
+                ctx.lineWidth = strokeWidth;
+                ctx.lineCap = 'round';
+                ctx.stroke();
+            }, { passive: false });
+            canvas.addEventListener('touchend', () => drawing = false);
+        }
+
+        function resizePad() {
+            if (!canvas) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            if (rect.width > 0) {
+                canvas.width = rect.width - 24;
+                canvas.height = 380;
+                clearPad();
+            }
+        }
+
+        function setPen(color, width) {
+            strokeColor = color;
+            strokeWidth = width;
+        }
+
+        function setEraser() {
+            strokeColor = '#fffdf7';
+            strokeWidth = 20;
+        }
+
+        function clearPad() {
+            if (!ctx) return;
+            ctx.fillStyle = '#fffdf7';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        window.onload = function () {
+            initPad();
+            startQuiz();
+        };
+    </script>
+</body>
+</html>
